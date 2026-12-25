@@ -1,5 +1,13 @@
 # Redis Streams, NATS JetStream, and PostgreSQL for chat delivery
 
+> **Disclaimer**
+>
+> This benchmark doubles as an experiment in the very fashionable art of developing software without looking at the code.
+>
+> Okay, who am I kidding? I peek now and then. But I’m trying to do as little by hand as possible, just to see where this whole thing is headed.
+>
+> So use the results, the design decisions, and all that other important stuff at your own risk.
+
 This benchmark measures how long a chat message takes to reach its handler from the start of publishing. It also finds the highest tested rate at which the handler keeps up and acknowledges messages. All four configurations use one publisher and one handler in Node.js.
 
 See the [comparison with PostgreSQL on Docker Desktop for Mac](POSTGRES.md). The [initial report](REPORT.md) and [repeat experiment](REPEAT.md) cover the earlier runs without PostgreSQL.
