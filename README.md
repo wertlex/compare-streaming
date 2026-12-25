@@ -10,7 +10,7 @@
 
 This benchmark measures how long a chat message takes to reach its handler from the start of publishing. It also finds the highest tested rate at which the handler keeps up and acknowledges messages. All four configurations use one publisher and one handler in Node.js.
 
-[Latest results](#latest-results) · [Full comparison](POSTGRES.md#sustained-throughput) · [Run the benchmark](#running-the-benchmark)
+[Latest results](#latest-results) · [Why PostgreSQL?](#why-postgresql) · [Full comparison](POSTGRES.md#sustained-throughput) · [Run the benchmark](#running-the-benchmark)
 
 ## Latest results
 
@@ -26,6 +26,16 @@ On December 25, 2026, Redis sustained the highest throughput and had the lowest 
 Throughput is the average confirmed rate at the highest load that [passed all three 12-second windows](#load-schedule-and-stability-criteria). **All latency columns use the same offered rate of 10,000 messages/s** and measure time from the start of publishing to handler handoff. In a [separate PostgreSQL repeat](POSTGRES.md#how-consistent-were-the-postgresql-results) at that rate, delivery p99 fell from 16.327 to 12.303 ms.
 
 See [all tested rates](POSTGRES.md#all-tested-rates), [publish acknowledgment latency](POSTGRES.md#publish-acknowledgment-latency-at-shared-rates), and [raw measurements](results/). The [initial report](REPORT.md) and [repeat experiment](REPEAT.md) cover earlier runs without PostgreSQL.
+
+## Why PostgreSQL?
+
+I included PostgreSQL because it's already the primary database in most of the projects I have in mind. For a small product where traffic is modest and likely to stay that way, a queue table might be all you need. That's one less service to run.
+
+The biggest convenience is **one transaction**. When someone sends a chat message, the application can save the message and enqueue it for delivery in the same transaction. Both writes commit together or both roll back. There's no gap where the message is saved but the application crashes before it can enqueue the delivery.
+
+Then there's **SQL**. If the queue starts growing, you can look at the oldest pending messages, browse backward from the newest ones, or count how many are waiting for each chat. It's the same database and the same tools you already use. This benchmark deletes acknowledged rows, so those queries show the current backlog.
+
+For sustained high traffic, I'd usually start with a dedicated broker. Polling, inserts, deletes, and vacuuming all compete with application queries for CPU and disk I/O. **This benchmark gives PostgreSQL its own instance.** Before putting that much traffic through your primary database, test the queue alongside your usual workload and check what happens to application latency.
 
 ## Running the benchmark
 
