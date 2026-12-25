@@ -10,7 +10,22 @@
 
 This benchmark measures how long a chat message takes to reach its handler from the start of publishing. It also finds the highest tested rate at which the handler keeps up and acknowledges messages. All four configurations use one publisher and one handler in Node.js.
 
-See the [comparison with PostgreSQL on Docker Desktop for Mac](POSTGRES.md). The [initial report](REPORT.md) and [repeat experiment](REPEAT.md) cover the earlier runs without PostgreSQL.
+[Latest results](#latest-results) · [Full comparison](POSTGRES.md#sustained-throughput) · [Run the benchmark](#running-the-benchmark)
+
+## Latest results
+
+On December 25, 2026, Redis sustained the highest throughput and had the lowest p99 delivery latency at 10,000 messages/s. All four configurations ran sequentially on one Apple M2 Max Mac with Docker Desktop, including all three JetStream R3 nodes.
+
+| Configuration | Sustained throughput (msg/s) | Delivery p50 (ms) | Delivery p95 (ms) | Delivery p99 (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| Redis Streams | 49,750 | 0.550 | 1.125 | 3.657 |
+| JetStream R1 | 24,995 | 0.589 | 1.149 | 3.901 |
+| PostgreSQL (polling) | 19,954 | 1.312 | 2.963 | 16.327 |
+| JetStream R3 | 14,994 | 0.766 | 2.133 | 5.075 |
+
+Throughput is the average confirmed rate at the highest load that [passed all three 12-second windows](#load-schedule-and-stability-criteria). **All latency columns use the same offered rate of 10,000 messages/s** and measure time from the start of publishing to handler handoff. In a [separate PostgreSQL repeat](POSTGRES.md#how-consistent-were-the-postgresql-results) at that rate, delivery p99 fell from 16.327 to 12.303 ms.
+
+See [all tested rates](POSTGRES.md#all-tested-rates), [publish acknowledgment latency](POSTGRES.md#publish-acknowledgment-latency-at-shared-rates), and [raw measurements](results/). The [initial report](REPORT.md) and [repeat experiment](REPEAT.md) cover earlier runs without PostgreSQL.
 
 ## Running the benchmark
 
