@@ -1,0 +1,14 @@
+{
+  "target": "redis",
+  "mode": "smoke",
+  "started": "2026-12-25T11:17:57.206Z",
+  "compose": "5.8.1",
+  "engine": {
+    "cpus": 12,
+    "memoryBytes": 8319172608,
+    "architecture": "aarch64",
+    "version": "29.10.2"
+  },
+  "storage": "Filesystem     1K-blocks     Used Available Use% Mounted on\n/dev/vda1      954976684 33703592 872689260   4% /data",
+  "images": "[{\"ID\":\"sha256:0bcd6f821eb9c2f05eb90b2442f3dde12785a76d006f57b1c524a2ced486ff96\",\"ContainerName\":\"chat-stream-redis-1798197476096-81975-redis-1\",\"Repository\":\"redis\",\"Tag\":\"\",\"Platform\":\"linux/arm64/v8\",\"Size\":255215218,\"Created\":\"2026-12-04T20:34:33.442001147Z\",\"LastTagTime\":\"2026-12-07T14:07:13.5975788Z\"}]"
+}

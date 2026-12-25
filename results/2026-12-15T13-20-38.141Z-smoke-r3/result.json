@@ -1,0 +1,144 @@
+{
+  "target": "r3",
+  "mode": "smoke",
+  "started": "2026-12-15T13:20:39.524Z",
+  "node": "v24.24.0",
+  "settings": {
+    "rates": [
+      50,
+      1000
+    ],
+    "seconds": 2,
+    "warmupSeconds": 1,
+    "repeats": 1,
+    "batchSize": 10,
+    "maxPendingPublishes": 256,
+    "payloadBytes": 1024
+  },
+  "stableRate": 1000,
+  "failedRate": null,
+  "levels": [
+    {
+      "rate": 50,
+      "passed": true,
+      "confirmedPerSec": 50,
+      "samples": 100,
+      "deliveryMs": {
+        "p50": 2.291,
+        "p95": 3.499,
+        "p99": 4.835
+      },
+      "publishMs": {
+        "p50": 1.6,
+        "p95": 2.601,
+        "p99": 3.519
+      }
+    },
+    {
+      "rate": 1000,
+      "passed": true,
+      "confirmedPerSec": 1000,
+      "samples": 2000,
+      "deliveryMs": {
+        "p50": 0.551,
+        "p95": 0.658,
+        "p99": 1.064
+      },
+      "publishMs": {
+        "p50": 0.383,
+        "p95": 0.459,
+        "p99": 0.52
+      }
+    }
+  ],
+  "runs": [
+    {
+      "repeat": 1,
+      "broker": {
+        "storage": "file",
+        "replicas": 3,
+        "leader": "r3a",
+        "consumerLeader": "r3c",
+        "connectedTo": "r3a:4222"
+      },
+      "rate": 50,
+      "seconds": 2,
+      "sent": 100,
+      "skipped": 0,
+      "uniqueConfirmed": 100,
+      "duplicates": 0,
+      "batches": 100,
+      "sentPerSec": 50,
+      "confirmedPerSec": 50,
+      "drainMs": 0,
+      "intervals": [
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        }
+      ],
+      "backlogSlope": 0,
+      "deliveryMs": {
+        "p50": 2.291,
+        "p95": 3.499,
+        "p99": 4.835
+      },
+      "publishMs": {
+        "p50": 1.6,
+        "p95": 2.601,
+        "p99": 3.519
+      },
+      "passed": true
+    },
+    {
+      "repeat": 1,
+      "broker": {
+        "storage": "file",
+        "replicas": 3,
+        "leader": "r3c",
+        "consumerLeader": "r3a",
+        "connectedTo": "r3a:4222"
+      },
+      "rate": 1000,
+      "seconds": 2,
+      "sent": 2000,
+      "skipped": 0,
+      "uniqueConfirmed": 2000,
+      "duplicates": 0,
+      "batches": 1123,
+      "sentPerSec": 1000,
+      "confirmedPerSec": 1000,
+      "drainMs": 0,
+      "intervals": [
+        {
+          "sent": 1000,
+          "confirmed": 999,
+          "backlog": 1
+        },
+        {
+          "sent": 1000,
+          "confirmed": 1001,
+          "backlog": 0
+        }
+      ],
+      "backlogSlope": -1,
+      "deliveryMs": {
+        "p50": 0.551,
+        "p95": 0.658,
+        "p99": 1.064
+      },
+      "publishMs": {
+        "p50": 0.383,
+        "p95": 0.459,
+        "p99": 0.52
+      },
+      "passed": true
+    }
+  ]
+}

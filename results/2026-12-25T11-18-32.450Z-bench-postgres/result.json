@@ -1,0 +1,2848 @@
+{
+  "target": "postgres",
+  "mode": "bench",
+  "started": "2026-12-25T11:18:35.292Z",
+  "node": "v24.24.0",
+  "complete": true,
+  "settings": {
+    "rates": [
+      50,
+      1000,
+      2500,
+      5000,
+      10000,
+      20000,
+      40000,
+      80000
+    ],
+    "seconds": 12,
+    "warmupSeconds": 2,
+    "repeats": 3,
+    "batchSize": 10,
+    "maxPendingPublishes": 256,
+    "payloadBytes": 1024
+  },
+  "stableRate": 20000,
+  "failedRate": 25000,
+  "levels": [
+    {
+      "rate": 50,
+      "passed": true,
+      "confirmedPerSec": 50,
+      "samples": 1800,
+      "deliveryMs": {
+        "p50": 2.169,
+        "p95": 3.547,
+        "p99": 4.379
+      },
+      "publishMs": {
+        "p50": 1.589,
+        "p95": 2.289,
+        "p99": 2.737
+      }
+    },
+    {
+      "rate": 1000,
+      "passed": true,
+      "confirmedPerSec": 999.7777777777778,
+      "samples": 36000,
+      "deliveryMs": {
+        "p50": 1.575,
+        "p95": 2.607,
+        "p99": 3.477
+      },
+      "publishMs": {
+        "p50": 0.343,
+        "p95": 1.113,
+        "p99": 1.858
+      }
+    },
+    {
+      "rate": 2500,
+      "passed": true,
+      "confirmedPerSec": 2497.6111111111113,
+      "samples": 89929,
+      "deliveryMs": {
+        "p50": 0.852,
+        "p95": 2.199,
+        "p99": 8.303
+      },
+      "publishMs": {
+        "p50": 0.344,
+        "p95": 1.022,
+        "p99": 4.119
+      }
+    },
+    {
+      "rate": 5000,
+      "passed": true,
+      "confirmedPerSec": 4998.944444444445,
+      "samples": 179998,
+      "deliveryMs": {
+        "p50": 1.517,
+        "p95": 3.133,
+        "p99": 8.527
+      },
+      "publishMs": {
+        "p50": 0.43,
+        "p95": 1.184,
+        "p99": 4.779
+      }
+    },
+    {
+      "rate": 10000,
+      "passed": true,
+      "confirmedPerSec": 9993.277777777777,
+      "samples": 359900,
+      "deliveryMs": {
+        "p50": 1.312,
+        "p95": 2.963,
+        "p99": 16.327
+      },
+      "publishMs": {
+        "p50": 0.454,
+        "p95": 0.731,
+        "p99": 10.863
+      }
+    },
+    {
+      "rate": 20000,
+      "passed": true,
+      "confirmedPerSec": 19953.75,
+      "samples": 718456,
+      "deliveryMs": {
+        "p50": 1.153,
+        "p95": 2.373,
+        "p99": 4.695
+      },
+      "publishMs": {
+        "p50": 0.413,
+        "p95": 0.622,
+        "p99": 1.385
+      }
+    },
+    {
+      "rate": 40000,
+      "passed": false,
+      "confirmedPerSec": 18626.472222222223,
+      "samples": 1410882,
+      "deliveryMs": {
+        "p50": 6631.423,
+        "p95": 20348.927,
+        "p99": 23478.271
+      },
+      "publishMs": {
+        "p50": 0.5,
+        "p95": 0.763,
+        "p99": 2.457
+      }
+    },
+    {
+      "rate": 30000,
+      "passed": false,
+      "confirmedPerSec": 25405.75,
+      "samples": 1072964,
+      "deliveryMs": {
+        "p50": 122.111,
+        "p95": 3500.031,
+        "p99": 4755.455
+      },
+      "publishMs": {
+        "p50": 0.438,
+        "p95": 0.739,
+        "p99": 3.917
+      }
+    },
+    {
+      "rate": 25000,
+      "passed": false,
+      "confirmedPerSec": 24703.027777777777,
+      "samples": 894855,
+      "deliveryMs": {
+        "p50": 1.33,
+        "p95": 11.055,
+        "p99": 207.487
+      },
+      "publishMs": {
+        "p50": 0.4,
+        "p95": 0.627,
+        "p99": 2.701
+      }
+    }
+  ],
+  "runs": [
+    {
+      "repeat": 1,
+      "broker": {
+        "idlePollMs": 1,
+        "fsync": "on",
+        "full_page_writes": "on",
+        "server_version": "17.12 (Debian 17.12-1.pgdg13+1)",
+        "synchronous_commit": "on",
+        "wal_sync_method": "fdatasync"
+      },
+      "counters": {
+        "inserts": 600,
+        "emptyPolls": 7043
+      },
+      "rate": 50,
+      "seconds": 12,
+      "sent": 600,
+      "skipped": 0,
+      "uniqueConfirmed": 600,
+      "duplicates": 0,
+      "batches": 600,
+      "sentPerSec": 50,
+      "confirmedPerSec": 50,
+      "drainMs": 0,
+      "intervals": [
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        }
+      ],
+      "backlogSlope": 0,
+      "deliveryMs": {
+        "p50": 2.143,
+        "p95": 3.537,
+        "p99": 4.439
+      },
+      "publishMs": {
+        "p50": 1.52,
+        "p95": 2.327,
+        "p99": 2.905
+      },
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "broker": {
+        "idlePollMs": 1,
+        "fsync": "on",
+        "full_page_writes": "on",
+        "server_version": "17.12 (Debian 17.12-1.pgdg13+1)",
+        "synchronous_commit": "on",
+        "wal_sync_method": "fdatasync"
+      },
+      "counters": {
+        "inserts": 600,
+        "emptyPolls": 6979
+      },
+      "rate": 50,
+      "seconds": 12,
+      "sent": 600,
+      "skipped": 0,
+      "uniqueConfirmed": 600,
+      "duplicates": 0,
+      "batches": 600,
+      "sentPerSec": 50,
+      "confirmedPerSec": 50,
+      "drainMs": 0,
+      "intervals": [
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        }
+      ],
+      "backlogSlope": 0,
+      "deliveryMs": {
+        "p50": 2.093,
+        "p95": 3.449,
+        "p99": 4.131
+      },
+      "publishMs": {
+        "p50": 1.575,
+        "p95": 2.257,
+        "p99": 2.503
+      },
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "broker": {
+        "idlePollMs": 1,
+        "fsync": "on",
+        "full_page_writes": "on",
+        "server_version": "17.12 (Debian 17.12-1.pgdg13+1)",
+        "synchronous_commit": "on",
+        "wal_sync_method": "fdatasync"
+      },
+      "counters": {
+        "inserts": 600,
+        "emptyPolls": 6831
+      },
+      "rate": 50,
+      "seconds": 12,
+      "sent": 600,
+      "skipped": 0,
+      "uniqueConfirmed": 600,
+      "duplicates": 0,
+      "batches": 600,
+      "sentPerSec": 50,
+      "confirmedPerSec": 50,
+      "drainMs": 0,
+      "intervals": [
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        }
+      ],
+      "backlogSlope": 0,
+      "deliveryMs": {
+        "p50": 2.267,
+        "p95": 3.661,
+        "p99": 4.443
+      },
+      "publishMs": {
+        "p50": 1.652,
+        "p95": 2.305,
+        "p99": 2.737
+      },
+      "passed": true
+    },
+    {
+      "repeat": 1,
+      "broker": {
+        "idlePollMs": 1,
+        "fsync": "on",
+        "full_page_writes": "on",
+        "server_version": "17.12 (Debian 17.12-1.pgdg13+1)",
+        "synchronous_commit": "on",
+        "wal_sync_method": "fdatasync"
+      },
+      "counters": {
+        "inserts": 6887,
+        "emptyPolls": 5232
+      },
+      "rate": 1000,
+      "seconds": 12,
+      "sent": 12000,
+      "skipped": 0,
+      "uniqueConfirmed": 12000,
+      "duplicates": 0,
+      "batches": 6816,
+      "sentPerSec": 1000,
+      "confirmedPerSec": 999.8333333333334,
+      "drainMs": 0.23858900000050198,
+      "intervals": [
+        {
+          "sent": 999,
+          "confirmed": 997,
+          "backlog": 2
+        },
+        {
+          "sent": 1000,
+          "confirmed": 1002,
+          "backlog": 0
+        },
+        {
+          "sent": 1001,
+          "confirmed": 999,
+          "backlog": 2
+        },
+        {
+          "sent": 1000,
+          "confirmed": 1000,
+          "backlog": 2
+        },
+        {
+          "sent": 1000,
+          "confirmed": 1001,
+          "backlog": 1
+        },
+        {
+          "sent": 1000,
+          "confirmed": 999,
+          "backlog": 2
+        },
+        {
+          "sent": 1000,
+          "confirmed": 1000,
+          "backlog": 2
+        },
+        {
+          "sent": 999,
+          "confirmed": 1001,
+          "backlog": 0
+        },
+        {
+          "sent": 1001,
+          "confirmed": 1000,
+          "backlog": 1
+        },
+        {
+          "sent": 999,
+          "confirmed": 1000,
+          "backlog": 0
+        },
+        {
+          "sent": 1001,
+          "confirmed": 999,
+          "backlog": 2
+        },
+        {
+          "sent": 1000,
+          "confirmed": 1000,
+          "backlog": 2
+        }
+      ],
+      "backlogSlope": -0.013986013986013986,
+      "deliveryMs": {
+        "p50": 1.578,
+        "p95": 2.529,
+        "p99": 3.205
+      },
+      "publishMs": {
+        "p50": 0.374,
+        "p95": 1.147,
+        "p99": 1.844
+      },
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "broker": {
+        "idlePollMs": 1,
+        "fsync": "on",
+        "full_page_writes": "on",
+        "server_version": "17.12 (Debian 17.12-1.pgdg13+1)",
+        "synchronous_commit": "on",
+        "wal_sync_method": "fdatasync"
+      },
+      "counters": {
+        "inserts": 7000,
+        "emptyPolls": 4858
+      },
+      "rate": 1000,
+      "seconds": 12,
+      "sent": 12000,
+      "skipped": 0,
+      "uniqueConfirmed": 12000,
+      "duplicates": 0,
+      "batches": 6793,
+      "sentPerSec": 1000,
+      "confirmedPerSec": 999.8333333333334,
+      "drainMs": 2.217921999996179,
+      "intervals": [
+        {
+          "sent": 1000,
+          "confirmed": 998,
+          "backlog": 2
+        },
+        {
+          "sent": 1000,
+          "confirmed": 998,
+          "backlog": 4
+        },
+        {
+          "sent": 998,
+          "confirmed": 1002,
+          "backlog": 0
+        },
+        {
+          "sent": 1002,
+          "confirmed": 999,
+          "backlog": 3
+        },
+        {
+          "sent": 1000,
+          "confirmed": 1000,
+          "backlog": 3
+        },
+        {
+          "sent": 1000,
+          "confirmed": 1002,
+          "backlog": 1
+        },
+        {
+          "sent": 1000,
+          "confirmed": 998,
+          "backlog": 3
+        },
+        {
+          "sent": 1000,
+          "confirmed": 1001,
+          "backlog": 2
+        },
+        {
+          "sent": 999,
+          "confirmed": 1000,
+          "backlog": 1
+        },
+        {
+          "sent": 1001,
+          "confirmed": 1000,
+          "backlog": 2
+        },
+        {
+          "sent": 1000,
+          "confirmed": 1000,
+          "backlog": 2
+        },
+        {
+          "sent": 1000,
+          "confirmed": 1000,
+          "backlog": 2
+        }
+      ],
+      "backlogSlope": -0.05244755244755245,
+      "deliveryMs": {
+        "p50": 1.707,
+        "p95": 2.857,
+        "p99": 4.001
+      },
+      "publishMs": {
+        "p50": 0.32,
+        "p95": 0.915,
+        "p99": 1.885
+      },
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "broker": {
+        "idlePollMs": 1,
+        "fsync": "on",
+        "full_page_writes": "on",
+        "server_version": "17.12 (Debian 17.12-1.pgdg13+1)",
+        "synchronous_commit": "on",
+        "wal_sync_method": "fdatasync"
+      },
+      "counters": {
+        "inserts": 7481,
+        "emptyPolls": 5452
+      },
+      "rate": 1000,
+      "seconds": 12,
+      "sent": 12000,
+      "skipped": 0,
+      "uniqueConfirmed": 12000,
+      "duplicates": 0,
+      "batches": 7379,
+      "sentPerSec": 1000,
+      "confirmedPerSec": 999.6666666666666,
+      "drainMs": 1.0606709999992745,
+      "intervals": [
+        {
+          "sent": 1000,
+          "confirmed": 1000,
+          "backlog": 0
+        },
+        {
+          "sent": 999,
+          "confirmed": 997,
+          "backlog": 2
+        },
+        {
+          "sent": 1001,
+          "confirmed": 1001,
+          "backlog": 2
+        },
+        {
+          "sent": 999,
+          "confirmed": 999,
+          "backlog": 2
+        },
+        {
+          "sent": 1000,
+          "confirmed": 1002,
+          "backlog": 0
+        },
+        {
+          "sent": 1000,
+          "confirmed": 999,
+          "backlog": 1
+        },
+        {
+          "sent": 1001,
+          "confirmed": 1000,
+          "backlog": 2
+        },
+        {
+          "sent": 1000,
+          "confirmed": 1000,
+          "backlog": 2
+        },
+        {
+          "sent": 1000,
+          "confirmed": 998,
+          "backlog": 4
+        },
+        {
+          "sent": 1000,
+          "confirmed": 1002,
+          "backlog": 2
+        },
+        {
+          "sent": 1000,
+          "confirmed": 1002,
+          "backlog": 0
+        },
+        {
+          "sent": 1000,
+          "confirmed": 996,
+          "backlog": 4
+        }
+      ],
+      "backlogSlope": 0.15034965034965034,
+      "deliveryMs": {
+        "p50": 1.215,
+        "p95": 2.417,
+        "p99": 3.023
+      },
+      "publishMs": {
+        "p50": 0.344,
+        "p95": 1.203,
+        "p99": 1.846
+      },
+      "passed": true
+    },
+    {
+      "repeat": 1,
+      "broker": {
+        "idlePollMs": 1,
+        "fsync": "on",
+        "full_page_writes": "on",
+        "server_version": "17.12 (Debian 17.12-1.pgdg13+1)",
+        "synchronous_commit": "on",
+        "wal_sync_method": "fdatasync"
+      },
+      "counters": {
+        "inserts": 10128,
+        "emptyPolls": 4729
+      },
+      "rate": 2500,
+      "seconds": 12,
+      "sent": 29935,
+      "skipped": 65,
+      "uniqueConfirmed": 29935,
+      "duplicates": 0,
+      "batches": 10000,
+      "sentPerSec": 2494.5833333333335,
+      "confirmedPerSec": 2494.3333333333335,
+      "drainMs": 0.8333809999894584,
+      "intervals": [
+        {
+          "sent": 2437,
+          "confirmed": 2436,
+          "backlog": 1
+        },
+        {
+          "sent": 2498,
+          "confirmed": 2496,
+          "backlog": 3
+        },
+        {
+          "sent": 2502,
+          "confirmed": 2500,
+          "backlog": 5
+        },
+        {
+          "sent": 2500,
+          "confirmed": 2500,
+          "backlog": 5
+        },
+        {
+          "sent": 2500,
+          "confirmed": 2503,
+          "backlog": 2
+        },
+        {
+          "sent": 2501,
+          "confirmed": 2497,
+          "backlog": 6
+        },
+        {
+          "sent": 2500,
+          "confirmed": 2500,
+          "backlog": 6
+        },
+        {
+          "sent": 2500,
+          "confirmed": 2500,
+          "backlog": 6
+        },
+        {
+          "sent": 2499,
+          "confirmed": 2504,
+          "backlog": 1
+        },
+        {
+          "sent": 2500,
+          "confirmed": 2496,
+          "backlog": 5
+        },
+        {
+          "sent": 2500,
+          "confirmed": 2502,
+          "backlog": 3
+        },
+        {
+          "sent": 2498,
+          "confirmed": 2498,
+          "backlog": 3
+        }
+      ],
+      "backlogSlope": 0.04895104895104895,
+      "deliveryMs": {
+        "p50": 0.862,
+        "p95": 2.145,
+        "p99": 8.527
+      },
+      "publishMs": {
+        "p50": 0.348,
+        "p95": 0.962,
+        "p99": 4.387
+      },
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "broker": {
+        "idlePollMs": 1,
+        "fsync": "on",
+        "full_page_writes": "on",
+        "server_version": "17.12 (Debian 17.12-1.pgdg13+1)",
+        "synchronous_commit": "on",
+        "wal_sync_method": "fdatasync"
+      },
+      "counters": {
+        "inserts": 10343,
+        "emptyPolls": 4675
+      },
+      "rate": 2500,
+      "seconds": 12,
+      "sent": 30000,
+      "skipped": 0,
+      "uniqueConfirmed": 30000,
+      "duplicates": 0,
+      "batches": 10221,
+      "sentPerSec": 2500,
+      "confirmedPerSec": 2499.1666666666665,
+      "drainMs": 1.276505999994697,
+      "intervals": [
+        {
+          "sent": 2498,
+          "confirmed": 2498,
+          "backlog": 0
+        },
+        {
+          "sent": 2502,
+          "confirmed": 2497,
+          "backlog": 5
+        },
+        {
+          "sent": 2500,
+          "confirmed": 2503,
+          "backlog": 2
+        },
+        {
+          "sent": 2500,
+          "confirmed": 2500,
+          "backlog": 2
+        },
+        {
+          "sent": 2500,
+          "confirmed": 2496,
+          "backlog": 6
+        },
+        {
+          "sent": 2500,
+          "confirmed": 2496,
+          "backlog": 10
+        },
+        {
+          "sent": 2500,
+          "confirmed": 2506,
+          "backlog": 4
+        },
+        {
+          "sent": 2500,
+          "confirmed": 2499,
+          "backlog": 5
+        },
+        {
+          "sent": 2500,
+          "confirmed": 2503,
+          "backlog": 2
+        },
+        {
+          "sent": 2500,
+          "confirmed": 2496,
+          "backlog": 6
+        },
+        {
+          "sent": 2498,
+          "confirmed": 2501,
+          "backlog": 3
+        },
+        {
+          "sent": 2502,
+          "confirmed": 2495,
+          "backlog": 10
+        }
+      ],
+      "backlogSlope": 0.3881118881118881,
+      "deliveryMs": {
+        "p50": 0.829,
+        "p95": 2.091,
+        "p99": 3.221
+      },
+      "publishMs": {
+        "p50": 0.349,
+        "p95": 0.842,
+        "p99": 2.097
+      },
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "broker": {
+        "idlePollMs": 1,
+        "fsync": "on",
+        "full_page_writes": "on",
+        "server_version": "17.12 (Debian 17.12-1.pgdg13+1)",
+        "synchronous_commit": "on",
+        "wal_sync_method": "fdatasync"
+      },
+      "counters": {
+        "inserts": 9868,
+        "emptyPolls": 4646
+      },
+      "rate": 2500,
+      "seconds": 12,
+      "sent": 29994,
+      "skipped": 6,
+      "uniqueConfirmed": 29994,
+      "duplicates": 0,
+      "batches": 9755,
+      "sentPerSec": 2499.5,
+      "confirmedPerSec": 2499.3333333333335,
+      "drainMs": 1.8596309999993537,
+      "intervals": [
+        {
+          "sent": 2499,
+          "confirmed": 2490,
+          "backlog": 9
+        },
+        {
+          "sent": 2501,
+          "confirmed": 2505,
+          "backlog": 5
+        },
+        {
+          "sent": 2498,
+          "confirmed": 2500,
+          "backlog": 3
+        },
+        {
+          "sent": 2502,
+          "confirmed": 2500,
+          "backlog": 5
+        },
+        {
+          "sent": 2500,
+          "confirmed": 2503,
+          "backlog": 2
+        },
+        {
+          "sent": 2498,
+          "confirmed": 2495,
+          "backlog": 5
+        },
+        {
+          "sent": 2500,
+          "confirmed": 2505,
+          "backlog": 0
+        },
+        {
+          "sent": 2502,
+          "confirmed": 2498,
+          "backlog": 4
+        },
+        {
+          "sent": 2500,
+          "confirmed": 2499,
+          "backlog": 5
+        },
+        {
+          "sent": 2500,
+          "confirmed": 2503,
+          "backlog": 2
+        },
+        {
+          "sent": 2500,
+          "confirmed": 2497,
+          "backlog": 5
+        },
+        {
+          "sent": 2494,
+          "confirmed": 2497,
+          "backlog": 2
+        }
+      ],
+      "backlogSlope": -0.2902097902097902,
+      "deliveryMs": {
+        "p50": 0.876,
+        "p95": 2.457,
+        "p99": 9.975
+      },
+      "publishMs": {
+        "p50": 0.336,
+        "p95": 1.274,
+        "p99": 4.195
+      },
+      "passed": true
+    },
+    {
+      "repeat": 1,
+      "broker": {
+        "idlePollMs": 1,
+        "fsync": "on",
+        "full_page_writes": "on",
+        "server_version": "17.12 (Debian 17.12-1.pgdg13+1)",
+        "synchronous_commit": "on",
+        "wal_sync_method": "fdatasync"
+      },
+      "counters": {
+        "inserts": 7907,
+        "emptyPolls": 4332
+      },
+      "rate": 5000,
+      "seconds": 12,
+      "sent": 60000,
+      "skipped": 0,
+      "uniqueConfirmed": 60000,
+      "duplicates": 0,
+      "batches": 8627,
+      "sentPerSec": 5000,
+      "confirmedPerSec": 4999.5,
+      "drainMs": 2.147380999987945,
+      "intervals": [
+        {
+          "sent": 4994,
+          "confirmed": 4989,
+          "backlog": 5
+        },
+        {
+          "sent": 5001,
+          "confirmed": 5001,
+          "backlog": 5
+        },
+        {
+          "sent": 4999,
+          "confirmed": 4999,
+          "backlog": 5
+        },
+        {
+          "sent": 5006,
+          "confirmed": 4995,
+          "backlog": 16
+        },
+        {
+          "sent": 4992,
+          "confirmed": 4993,
+          "backlog": 15
+        },
+        {
+          "sent": 5008,
+          "confirmed": 5017,
+          "backlog": 6
+        },
+        {
+          "sent": 4996,
+          "confirmed": 4993,
+          "backlog": 9
+        },
+        {
+          "sent": 4995,
+          "confirmed": 5004,
+          "backlog": 0
+        },
+        {
+          "sent": 5009,
+          "confirmed": 4994,
+          "backlog": 15
+        },
+        {
+          "sent": 4998,
+          "confirmed": 5001,
+          "backlog": 12
+        },
+        {
+          "sent": 4996,
+          "confirmed": 5004,
+          "backlog": 4
+        },
+        {
+          "sent": 5006,
+          "confirmed": 5004,
+          "backlog": 6
+        }
+      ],
+      "backlogSlope": 0.013986013986013986,
+      "deliveryMs": {
+        "p50": 1.487,
+        "p95": 3.101,
+        "p99": 11.335
+      },
+      "publishMs": {
+        "p50": 0.429,
+        "p95": 1.145,
+        "p99": 4.827
+      },
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "broker": {
+        "idlePollMs": 1,
+        "fsync": "on",
+        "full_page_writes": "on",
+        "server_version": "17.12 (Debian 17.12-1.pgdg13+1)",
+        "synchronous_commit": "on",
+        "wal_sync_method": "fdatasync"
+      },
+      "counters": {
+        "inserts": 6785,
+        "emptyPolls": 4458
+      },
+      "rate": 5000,
+      "seconds": 12,
+      "sent": 60000,
+      "skipped": 0,
+      "uniqueConfirmed": 60000,
+      "duplicates": 0,
+      "batches": 7816,
+      "sentPerSec": 5000,
+      "confirmedPerSec": 4998.166666666667,
+      "drainMs": 1.1154640000022482,
+      "intervals": [
+        {
+          "sent": 4995,
+          "confirmed": 4987,
+          "backlog": 8
+        },
+        {
+          "sent": 5003,
+          "confirmed": 4985,
+          "backlog": 26
+        },
+        {
+          "sent": 4994,
+          "confirmed": 5006,
+          "backlog": 14
+        },
+        {
+          "sent": 5008,
+          "confirmed": 4995,
+          "backlog": 27
+        },
+        {
+          "sent": 4994,
+          "confirmed": 5009,
+          "backlog": 12
+        },
+        {
+          "sent": 5003,
+          "confirmed": 4998,
+          "backlog": 17
+        },
+        {
+          "sent": 5003,
+          "confirmed": 5014,
+          "backlog": 6
+        },
+        {
+          "sent": 4998,
+          "confirmed": 4990,
+          "backlog": 14
+        },
+        {
+          "sent": 5002,
+          "confirmed": 5002,
+          "backlog": 14
+        },
+        {
+          "sent": 4997,
+          "confirmed": 4996,
+          "backlog": 15
+        },
+        {
+          "sent": 5003,
+          "confirmed": 5010,
+          "backlog": 8
+        },
+        {
+          "sent": 5000,
+          "confirmed": 4986,
+          "backlog": 22
+        }
+      ],
+      "backlogSlope": -0.24825174825174826,
+      "deliveryMs": {
+        "p50": 1.665,
+        "p95": 3.129,
+        "p99": 5.047
+      },
+      "publishMs": {
+        "p50": 0.425,
+        "p95": 1.15,
+        "p99": 2.647
+      },
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "broker": {
+        "idlePollMs": 1,
+        "fsync": "on",
+        "full_page_writes": "on",
+        "server_version": "17.12 (Debian 17.12-1.pgdg13+1)",
+        "synchronous_commit": "on",
+        "wal_sync_method": "fdatasync"
+      },
+      "counters": {
+        "inserts": 8435,
+        "emptyPolls": 4152
+      },
+      "rate": 5000,
+      "seconds": 12,
+      "sent": 59998,
+      "skipped": 2,
+      "uniqueConfirmed": 59998,
+      "duplicates": 0,
+      "batches": 8940,
+      "sentPerSec": 4999.833333333333,
+      "confirmedPerSec": 4999.166666666667,
+      "drainMs": 1.8769220000249334,
+      "intervals": [
+        {
+          "sent": 4996,
+          "confirmed": 4982,
+          "backlog": 14
+        },
+        {
+          "sent": 5001,
+          "confirmed": 5002,
+          "backlog": 13
+        },
+        {
+          "sent": 5000,
+          "confirmed": 4996,
+          "backlog": 17
+        },
+        {
+          "sent": 4999,
+          "confirmed": 5009,
+          "backlog": 7
+        },
+        {
+          "sent": 5002,
+          "confirmed": 4995,
+          "backlog": 14
+        },
+        {
+          "sent": 4998,
+          "confirmed": 5009,
+          "backlog": 3
+        },
+        {
+          "sent": 5002,
+          "confirmed": 5003,
+          "backlog": 2
+        },
+        {
+          "sent": 4998,
+          "confirmed": 4995,
+          "backlog": 5
+        },
+        {
+          "sent": 5001,
+          "confirmed": 4999,
+          "backlog": 7
+        },
+        {
+          "sent": 4999,
+          "confirmed": 5001,
+          "backlog": 5
+        },
+        {
+          "sent": 4994,
+          "confirmed": 4999,
+          "backlog": 0
+        },
+        {
+          "sent": 5008,
+          "confirmed": 5000,
+          "backlog": 8
+        }
+      ],
+      "backlogSlope": -1.0314685314685315,
+      "deliveryMs": {
+        "p50": 1.271,
+        "p95": 3.189,
+        "p99": 9.247
+      },
+      "publishMs": {
+        "p50": 0.438,
+        "p95": 1.306,
+        "p99": 5.675
+      },
+      "passed": true
+    },
+    {
+      "repeat": 1,
+      "broker": {
+        "idlePollMs": 1,
+        "fsync": "on",
+        "full_page_writes": "on",
+        "server_version": "17.12 (Debian 17.12-1.pgdg13+1)",
+        "synchronous_commit": "on",
+        "wal_sync_method": "fdatasync"
+      },
+      "counters": {
+        "inserts": 10195,
+        "emptyPolls": 4084
+      },
+      "rate": 10000,
+      "seconds": 12,
+      "sent": 119925,
+      "skipped": 75,
+      "uniqueConfirmed": 119925,
+      "duplicates": 0,
+      "batches": 13365,
+      "sentPerSec": 9993.75,
+      "confirmedPerSec": 9991.666666666666,
+      "drainMs": 1.9227139999857172,
+      "intervals": [
+        {
+          "sent": 9924,
+          "confirmed": 9900,
+          "backlog": 24
+        },
+        {
+          "sent": 9996,
+          "confirmed": 10011,
+          "backlog": 9
+        },
+        {
+          "sent": 10010,
+          "confirmed": 10009,
+          "backlog": 10
+        },
+        {
+          "sent": 10002,
+          "confirmed": 9980,
+          "backlog": 32
+        },
+        {
+          "sent": 9989,
+          "confirmed": 10000,
+          "backlog": 21
+        },
+        {
+          "sent": 10009,
+          "confirmed": 10000,
+          "backlog": 30
+        },
+        {
+          "sent": 10002,
+          "confirmed": 10011,
+          "backlog": 21
+        },
+        {
+          "sent": 9989,
+          "confirmed": 9999,
+          "backlog": 11
+        },
+        {
+          "sent": 9999,
+          "confirmed": 10000,
+          "backlog": 10
+        },
+        {
+          "sent": 10000,
+          "confirmed": 10000,
+          "backlog": 10
+        },
+        {
+          "sent": 10007,
+          "confirmed": 9990,
+          "backlog": 27
+        },
+        {
+          "sent": 9998,
+          "confirmed": 10000,
+          "backlog": 25
+        }
+      ],
+      "backlogSlope": 0.08391608391608392,
+      "deliveryMs": {
+        "p50": 1.286,
+        "p95": 2.897,
+        "p99": 16.943
+      },
+      "publishMs": {
+        "p50": 0.442,
+        "p95": 0.742,
+        "p99": 12.159
+      },
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "broker": {
+        "idlePollMs": 1,
+        "fsync": "on",
+        "full_page_writes": "on",
+        "server_version": "17.12 (Debian 17.12-1.pgdg13+1)",
+        "synchronous_commit": "on",
+        "wal_sync_method": "fdatasync"
+      },
+      "counters": {
+        "inserts": 10078,
+        "emptyPolls": 3963
+      },
+      "rate": 10000,
+      "seconds": 12,
+      "sent": 119988,
+      "skipped": 12,
+      "uniqueConfirmed": 119988,
+      "duplicates": 0,
+      "batches": 13679,
+      "sentPerSec": 9999,
+      "confirmedPerSec": 9990.166666666666,
+      "drainMs": 15.799255000019912,
+      "intervals": [
+        {
+          "sent": 9993,
+          "confirmed": 9975,
+          "backlog": 18
+        },
+        {
+          "sent": 10000,
+          "confirmed": 10009,
+          "backlog": 9
+        },
+        {
+          "sent": 9990,
+          "confirmed": 9980,
+          "backlog": 19
+        },
+        {
+          "sent": 10011,
+          "confirmed": 10020,
+          "backlog": 10
+        },
+        {
+          "sent": 9990,
+          "confirmed": 9990,
+          "backlog": 10
+        },
+        {
+          "sent": 10011,
+          "confirmed": 10009,
+          "backlog": 12
+        },
+        {
+          "sent": 10000,
+          "confirmed": 10001,
+          "backlog": 11
+        },
+        {
+          "sent": 9999,
+          "confirmed": 9999,
+          "backlog": 11
+        },
+        {
+          "sent": 9999,
+          "confirmed": 10000,
+          "backlog": 10
+        },
+        {
+          "sent": 10001,
+          "confirmed": 10001,
+          "backlog": 10
+        },
+        {
+          "sent": 9991,
+          "confirmed": 9989,
+          "backlog": 12
+        },
+        {
+          "sent": 10003,
+          "confirmed": 9909,
+          "backlog": 106
+        }
+      ],
+      "backlogSlope": 3.265734265734266,
+      "deliveryMs": {
+        "p50": 1.283,
+        "p95": 3.003,
+        "p99": 16.767
+      },
+      "publishMs": {
+        "p50": 0.455,
+        "p95": 0.727,
+        "p99": 10.303
+      },
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "broker": {
+        "idlePollMs": 1,
+        "fsync": "on",
+        "full_page_writes": "on",
+        "server_version": "17.12 (Debian 17.12-1.pgdg13+1)",
+        "synchronous_commit": "on",
+        "wal_sync_method": "fdatasync"
+      },
+      "counters": {
+        "inserts": 9572,
+        "emptyPolls": 3946
+      },
+      "rate": 10000,
+      "seconds": 12,
+      "sent": 119987,
+      "skipped": 13,
+      "uniqueConfirmed": 119987,
+      "duplicates": 0,
+      "batches": 13590,
+      "sentPerSec": 9998.916666666666,
+      "confirmedPerSec": 9998,
+      "drainMs": 0.85863099998096,
+      "intervals": [
+        {
+          "sent": 9996,
+          "confirmed": 9986,
+          "backlog": 10
+        },
+        {
+          "sent": 10000,
+          "confirmed": 10000,
+          "backlog": 10
+        },
+        {
+          "sent": 9994,
+          "confirmed": 9990,
+          "backlog": 14
+        },
+        {
+          "sent": 10006,
+          "confirmed": 10011,
+          "backlog": 9
+        },
+        {
+          "sent": 10001,
+          "confirmed": 9999,
+          "backlog": 11
+        },
+        {
+          "sent": 9990,
+          "confirmed": 9989,
+          "backlog": 12
+        },
+        {
+          "sent": 10000,
+          "confirmed": 10001,
+          "backlog": 11
+        },
+        {
+          "sent": 10000,
+          "confirmed": 9991,
+          "backlog": 20
+        },
+        {
+          "sent": 10009,
+          "confirmed": 10019,
+          "backlog": 10
+        },
+        {
+          "sent": 10001,
+          "confirmed": 9990,
+          "backlog": 21
+        },
+        {
+          "sent": 10002,
+          "confirmed": 9920,
+          "backlog": 103
+        },
+        {
+          "sent": 9988,
+          "confirmed": 10080,
+          "backlog": 11
+        }
+      ],
+      "backlogSlope": 3.2447552447552446,
+      "deliveryMs": {
+        "p50": 1.378,
+        "p95": 2.995,
+        "p99": 15.399
+      },
+      "publishMs": {
+        "p50": 0.467,
+        "p95": 0.728,
+        "p99": 10.375
+      },
+      "passed": true
+    },
+    {
+      "repeat": 1,
+      "broker": {
+        "idlePollMs": 1,
+        "fsync": "on",
+        "full_page_writes": "on",
+        "server_version": "17.12 (Debian 17.12-1.pgdg13+1)",
+        "synchronous_commit": "on",
+        "wal_sync_method": "fdatasync"
+      },
+      "counters": {
+        "inserts": 11145,
+        "emptyPolls": 3155
+      },
+      "rate": 20000,
+      "seconds": 12,
+      "sent": 239999,
+      "skipped": 1,
+      "uniqueConfirmed": 239999,
+      "duplicates": 0,
+      "batches": 25665,
+      "sentPerSec": 19999.916666666668,
+      "confirmedPerSec": 19995.666666666668,
+      "drainMs": 1.5178799999994226,
+      "intervals": [
+        {
+          "sent": 19972,
+          "confirmed": 19950,
+          "backlog": 22
+        },
+        {
+          "sent": 20017,
+          "confirmed": 20008,
+          "backlog": 31
+        },
+        {
+          "sent": 20001,
+          "confirmed": 19989,
+          "backlog": 43
+        },
+        {
+          "sent": 19998,
+          "confirmed": 20021,
+          "backlog": 20
+        },
+        {
+          "sent": 20003,
+          "confirmed": 19990,
+          "backlog": 33
+        },
+        {
+          "sent": 20006,
+          "confirmed": 19991,
+          "backlog": 48
+        },
+        {
+          "sent": 20001,
+          "confirmed": 20001,
+          "backlog": 48
+        },
+        {
+          "sent": 19991,
+          "confirmed": 20020,
+          "backlog": 19
+        },
+        {
+          "sent": 20010,
+          "confirmed": 19982,
+          "backlog": 47
+        },
+        {
+          "sent": 19989,
+          "confirmed": 19998,
+          "backlog": 38
+        },
+        {
+          "sent": 20003,
+          "confirmed": 20018,
+          "backlog": 23
+        },
+        {
+          "sent": 20008,
+          "confirmed": 19980,
+          "backlog": 51
+        }
+      ],
+      "backlogSlope": 1.0664335664335665,
+      "deliveryMs": {
+        "p50": 1.192,
+        "p95": 2.715,
+        "p99": 4.491
+      },
+      "publishMs": {
+        "p50": 0.425,
+        "p95": 0.655,
+        "p99": 1.356
+      },
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "broker": {
+        "idlePollMs": 1,
+        "fsync": "on",
+        "full_page_writes": "on",
+        "server_version": "17.12 (Debian 17.12-1.pgdg13+1)",
+        "synchronous_commit": "on",
+        "wal_sync_method": "fdatasync"
+      },
+      "counters": {
+        "inserts": 11612,
+        "emptyPolls": 3273
+      },
+      "rate": 20000,
+      "seconds": 12,
+      "sent": 238531,
+      "skipped": 1469,
+      "uniqueConfirmed": 238531,
+      "duplicates": 0,
+      "batches": 25537,
+      "sentPerSec": 19877.583333333332,
+      "confirmedPerSec": 19875.166666666668,
+      "drainMs": 1.0257549999805633,
+      "intervals": [
+        {
+          "sent": 19995,
+          "confirmed": 19946,
+          "backlog": 49
+        },
+        {
+          "sent": 19991,
+          "confirmed": 20020,
+          "backlog": 20
+        },
+        {
+          "sent": 20000,
+          "confirmed": 19999,
+          "backlog": 21
+        },
+        {
+          "sent": 20001,
+          "confirmed": 19990,
+          "backlog": 32
+        },
+        {
+          "sent": 20009,
+          "confirmed": 19992,
+          "backlog": 49
+        },
+        {
+          "sent": 19990,
+          "confirmed": 20018,
+          "backlog": 21
+        },
+        {
+          "sent": 18547,
+          "confirmed": 18547,
+          "backlog": 21
+        },
+        {
+          "sent": 19998,
+          "confirmed": 20009,
+          "backlog": 10
+        },
+        {
+          "sent": 20011,
+          "confirmed": 19972,
+          "backlog": 49
+        },
+        {
+          "sent": 19990,
+          "confirmed": 20031,
+          "backlog": 8
+        },
+        {
+          "sent": 20000,
+          "confirmed": 19987,
+          "backlog": 21
+        },
+        {
+          "sent": 19999,
+          "confirmed": 19991,
+          "backlog": 29
+        }
+      ],
+      "backlogSlope": -1.167832167832168,
+      "deliveryMs": {
+        "p50": 1.137,
+        "p95": 2.287,
+        "p99": 5.835
+      },
+      "publishMs": {
+        "p50": 0.405,
+        "p95": 0.614,
+        "p99": 1.441
+      },
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "broker": {
+        "idlePollMs": 1,
+        "fsync": "on",
+        "full_page_writes": "on",
+        "server_version": "17.12 (Debian 17.12-1.pgdg13+1)",
+        "synchronous_commit": "on",
+        "wal_sync_method": "fdatasync"
+      },
+      "counters": {
+        "inserts": 11711,
+        "emptyPolls": 3271
+      },
+      "rate": 20000,
+      "seconds": 12,
+      "sent": 239926,
+      "skipped": 74,
+      "uniqueConfirmed": 239926,
+      "duplicates": 0,
+      "batches": 25699,
+      "sentPerSec": 19993.833333333332,
+      "confirmedPerSec": 19990.416666666668,
+      "drainMs": 1.1140469999809284,
+      "intervals": [
+        {
+          "sent": 19997,
+          "confirmed": 19956,
+          "backlog": 41
+        },
+        {
+          "sent": 20000,
+          "confirmed": 20012,
+          "backlog": 29
+        },
+        {
+          "sent": 20002,
+          "confirmed": 20009,
+          "backlog": 22
+        },
+        {
+          "sent": 19999,
+          "confirmed": 19962,
+          "backlog": 59
+        },
+        {
+          "sent": 20001,
+          "confirmed": 20039,
+          "backlog": 21
+        },
+        {
+          "sent": 19978,
+          "confirmed": 19979,
+          "backlog": 20
+        },
+        {
+          "sent": 19928,
+          "confirmed": 19948,
+          "backlog": 0
+        },
+        {
+          "sent": 20001,
+          "confirmed": 19980,
+          "backlog": 21
+        },
+        {
+          "sent": 20001,
+          "confirmed": 20002,
+          "backlog": 20
+        },
+        {
+          "sent": 20000,
+          "confirmed": 19999,
+          "backlog": 21
+        },
+        {
+          "sent": 20000,
+          "confirmed": 20000,
+          "backlog": 21
+        },
+        {
+          "sent": 20019,
+          "confirmed": 19999,
+          "backlog": 41
+        }
+      ],
+      "backlogSlope": -1.027972027972028,
+      "deliveryMs": {
+        "p50": 1.136,
+        "p95": 2.197,
+        "p99": 4.315
+      },
+      "publishMs": {
+        "p50": 0.403,
+        "p95": 0.59,
+        "p99": 1.374
+      },
+      "passed": true
+    },
+    {
+      "repeat": 1,
+      "broker": {
+        "idlePollMs": 1,
+        "fsync": "on",
+        "full_page_writes": "on",
+        "server_version": "17.12 (Debian 17.12-1.pgdg13+1)",
+        "synchronous_commit": "on",
+        "wal_sync_method": "fdatasync"
+      },
+      "counters": {
+        "inserts": 11577,
+        "emptyPolls": 3
+      },
+      "rate": 40000,
+      "seconds": 12,
+      "sent": 469415,
+      "skipped": 10585,
+      "uniqueConfirmed": 469415,
+      "duplicates": 0,
+      "batches": 46943,
+      "sentPerSec": 39117.916666666664,
+      "confirmedPerSec": 17005.916666666668,
+      "drainMs": 24930.272141999973,
+      "intervals": [
+        {
+          "sent": 39994,
+          "confirmed": 22761,
+          "backlog": 17233
+        },
+        {
+          "sent": 40000,
+          "confirmed": 22020,
+          "backlog": 35213
+        },
+        {
+          "sent": 39999,
+          "confirmed": 20500,
+          "backlog": 54712
+        },
+        {
+          "sent": 39998,
+          "confirmed": 19530,
+          "backlog": 75180
+        },
+        {
+          "sent": 40002,
+          "confirmed": 18700,
+          "backlog": 96482
+        },
+        {
+          "sent": 39942,
+          "confirmed": 17290,
+          "backlog": 119134
+        },
+        {
+          "sent": 40033,
+          "confirmed": 16690,
+          "backlog": 142477
+        },
+        {
+          "sent": 39987,
+          "confirmed": 15750,
+          "backlog": 166714
+        },
+        {
+          "sent": 39899,
+          "confirmed": 14780,
+          "backlog": 191833
+        },
+        {
+          "sent": 40026,
+          "confirmed": 14610,
+          "backlog": 217249
+        },
+        {
+          "sent": 29528,
+          "confirmed": 9370,
+          "backlog": 237407
+        },
+        {
+          "sent": 40007,
+          "confirmed": 12070,
+          "backlog": 265344
+        }
+      ],
+      "backlogSlope": 22741.363636363636,
+      "deliveryMs": {
+        "p50": 8327.167,
+        "p95": 22708.223,
+        "p99": 24526.847
+      },
+      "publishMs": {
+        "p50": 0.514,
+        "p95": 0.884,
+        "p99": 2.729
+      },
+      "passed": false
+    },
+    {
+      "repeat": 2,
+      "broker": {
+        "idlePollMs": 1,
+        "fsync": "on",
+        "full_page_writes": "on",
+        "server_version": "17.12 (Debian 17.12-1.pgdg13+1)",
+        "synchronous_commit": "on",
+        "wal_sync_method": "fdatasync"
+      },
+      "counters": {
+        "inserts": 11539,
+        "emptyPolls": 3
+      },
+      "rate": 40000,
+      "seconds": 12,
+      "sent": 466395,
+      "skipped": 13605,
+      "uniqueConfirmed": 466395,
+      "duplicates": 0,
+      "batches": 46641,
+      "sentPerSec": 38866.25,
+      "confirmedPerSec": 20175.916666666668,
+      "drainMs": 15856.23297100002,
+      "intervals": [
+        {
+          "sent": 39994,
+          "confirmed": 21611,
+          "backlog": 18383
+        },
+        {
+          "sent": 36557,
+          "confirmed": 18330,
+          "backlog": 36610
+        },
+        {
+          "sent": 39997,
+          "confirmed": 21690,
+          "backlog": 54917
+        },
+        {
+          "sent": 40001,
+          "confirmed": 19400,
+          "backlog": 75518
+        },
+        {
+          "sent": 39998,
+          "confirmed": 18600,
+          "backlog": 96916
+        },
+        {
+          "sent": 40002,
+          "confirmed": 17340,
+          "backlog": 119578
+        },
+        {
+          "sent": 39997,
+          "confirmed": 26710,
+          "backlog": 132865
+        },
+        {
+          "sent": 39999,
+          "confirmed": 23820,
+          "backlog": 149044
+        },
+        {
+          "sent": 40003,
+          "confirmed": 21950,
+          "backlog": 167097
+        },
+        {
+          "sent": 39988,
+          "confirmed": 20490,
+          "backlog": 186595
+        },
+        {
+          "sent": 39979,
+          "confirmed": 18680,
+          "backlog": 207894
+        },
+        {
+          "sent": 29880,
+          "confirmed": 13490,
+          "backlog": 224284
+        }
+      ],
+      "backlogSlope": 18726.5,
+      "deliveryMs": {
+        "p50": 5328.895,
+        "p95": 14852.095,
+        "p99": 15826.943
+      },
+      "publishMs": {
+        "p50": 0.502,
+        "p95": 0.75,
+        "p99": 2.415
+      },
+      "passed": false
+    },
+    {
+      "repeat": 3,
+      "broker": {
+        "idlePollMs": 1,
+        "fsync": "on",
+        "full_page_writes": "on",
+        "server_version": "17.12 (Debian 17.12-1.pgdg13+1)",
+        "synchronous_commit": "on",
+        "wal_sync_method": "fdatasync"
+      },
+      "counters": {
+        "inserts": 11783,
+        "emptyPolls": 2
+      },
+      "rate": 40000,
+      "seconds": 12,
+      "sent": 475072,
+      "skipped": 4928,
+      "uniqueConfirmed": 475072,
+      "duplicates": 0,
+      "batches": 47509,
+      "sentPerSec": 39589.333333333336,
+      "confirmedPerSec": 18697.583333333332,
+      "drainMs": 21613.59747400001,
+      "intervals": [
+        {
+          "sent": 39984,
+          "confirmed": 26221,
+          "backlog": 13763
+        },
+        {
+          "sent": 39996,
+          "confirmed": 23410,
+          "backlog": 30349
+        },
+        {
+          "sent": 40001,
+          "confirmed": 21840,
+          "backlog": 48510
+        },
+        {
+          "sent": 39999,
+          "confirmed": 20320,
+          "backlog": 68189
+        },
+        {
+          "sent": 40005,
+          "confirmed": 19590,
+          "backlog": 88604
+        },
+        {
+          "sent": 40000,
+          "confirmed": 18300,
+          "backlog": 110304
+        },
+        {
+          "sent": 39995,
+          "confirmed": 17810,
+          "backlog": 132489
+        },
+        {
+          "sent": 40002,
+          "confirmed": 16690,
+          "backlog": 155801
+        },
+        {
+          "sent": 35087,
+          "confirmed": 13190,
+          "backlog": 177698
+        },
+        {
+          "sent": 39990,
+          "confirmed": 16580,
+          "backlog": 201108
+        },
+        {
+          "sent": 40011,
+          "confirmed": 15330,
+          "backlog": 225789
+        },
+        {
+          "sent": 40002,
+          "confirmed": 15090,
+          "backlog": 250701
+        }
+      ],
+      "backlogSlope": 21695.052447552447,
+      "deliveryMs": {
+        "p50": 6909.951,
+        "p95": 19709.951,
+        "p99": 21217.279
+      },
+      "publishMs": {
+        "p50": 0.487,
+        "p95": 0.659,
+        "p99": 1.999
+      },
+      "passed": false
+    },
+    {
+      "repeat": 1,
+      "broker": {
+        "idlePollMs": 1,
+        "fsync": "on",
+        "full_page_writes": "on",
+        "server_version": "17.12 (Debian 17.12-1.pgdg13+1)",
+        "synchronous_commit": "on",
+        "wal_sync_method": "fdatasync"
+      },
+      "counters": {
+        "inserts": 11706,
+        "emptyPolls": 660
+      },
+      "rate": 30000,
+      "seconds": 12,
+      "sent": 357459,
+      "skipped": 2541,
+      "uniqueConfirmed": 357459,
+      "duplicates": 0,
+      "batches": 36227,
+      "sentPerSec": 29788.25,
+      "confirmedPerSec": 27343.75,
+      "drainMs": 1515.437671999971,
+      "intervals": [
+        {
+          "sent": 29988,
+          "confirmed": 29908,
+          "backlog": 80
+        },
+        {
+          "sent": 29526,
+          "confirmed": 28640,
+          "backlog": 966
+        },
+        {
+          "sent": 30000,
+          "confirmed": 30886,
+          "backlog": 80
+        },
+        {
+          "sent": 30001,
+          "confirmed": 29971,
+          "backlog": 110
+        },
+        {
+          "sent": 30001,
+          "confirmed": 30059,
+          "backlog": 52
+        },
+        {
+          "sent": 29998,
+          "confirmed": 30003,
+          "backlog": 47
+        },
+        {
+          "sent": 28765,
+          "confirmed": 25308,
+          "backlog": 3504
+        },
+        {
+          "sent": 29229,
+          "confirmed": 28870,
+          "backlog": 3863
+        },
+        {
+          "sent": 29954,
+          "confirmed": 26400,
+          "backlog": 7417
+        },
+        {
+          "sent": 30001,
+          "confirmed": 24610,
+          "backlog": 12808
+        },
+        {
+          "sent": 29969,
+          "confirmed": 22520,
+          "backlog": 20257
+        },
+        {
+          "sent": 30027,
+          "confirmed": 20950,
+          "backlog": 29334
+        }
+      ],
+      "backlogSlope": 2223.5454545454545,
+      "deliveryMs": {
+        "p50": 3.461,
+        "p95": 1185.791,
+        "p99": 1446.911
+      },
+      "publishMs": {
+        "p50": 0.42,
+        "p95": 0.713,
+        "p99": 4.223
+      },
+      "passed": false
+    },
+    {
+      "repeat": 2,
+      "broker": {
+        "idlePollMs": 1,
+        "fsync": "on",
+        "full_page_writes": "on",
+        "server_version": "17.12 (Debian 17.12-1.pgdg13+1)",
+        "synchronous_commit": "on",
+        "wal_sync_method": "fdatasync"
+      },
+      "counters": {
+        "inserts": 11824,
+        "emptyPolls": 648
+      },
+      "rate": 30000,
+      "seconds": 12,
+      "sent": 359021,
+      "skipped": 979,
+      "uniqueConfirmed": 359021,
+      "duplicates": 0,
+      "batches": 36311,
+      "sentPerSec": 29918.416666666668,
+      "confirmedPerSec": 26007.916666666668,
+      "drainMs": 2843.7285909999628,
+      "intervals": [
+        {
+          "sent": 29974,
+          "confirmed": 29920,
+          "backlog": 54
+        },
+        {
+          "sent": 29997,
+          "confirmed": 30002,
+          "backlog": 49
+        },
+        {
+          "sent": 29327,
+          "confirmed": 29343,
+          "backlog": 33
+        },
+        {
+          "sent": 29998,
+          "confirmed": 29991,
+          "backlog": 40
+        },
+        {
+          "sent": 30017,
+          "confirmed": 30020,
+          "backlog": 37
+        },
+        {
+          "sent": 29988,
+          "confirmed": 29189,
+          "backlog": 836
+        },
+        {
+          "sent": 29965,
+          "confirmed": 25150,
+          "backlog": 5651
+        },
+        {
+          "sent": 30003,
+          "confirmed": 23750,
+          "backlog": 11904
+        },
+        {
+          "sent": 29759,
+          "confirmed": 23540,
+          "backlog": 18123
+        },
+        {
+          "sent": 29999,
+          "confirmed": 22190,
+          "backlog": 25932
+        },
+        {
+          "sent": 29987,
+          "confirmed": 19720,
+          "backlog": 36199
+        },
+        {
+          "sent": 30007,
+          "confirmed": 19280,
+          "backlog": 46926
+        }
+      ],
+      "backlogSlope": 4031.6993006993007,
+      "deliveryMs": {
+        "p50": 36.319,
+        "p95": 2533.375,
+        "p99": 2783.231
+      },
+      "publishMs": {
+        "p50": 0.449,
+        "p95": 0.698,
+        "p99": 2.491
+      },
+      "passed": false
+    },
+    {
+      "repeat": 3,
+      "broker": {
+        "idlePollMs": 1,
+        "fsync": "on",
+        "full_page_writes": "on",
+        "server_version": "17.12 (Debian 17.12-1.pgdg13+1)",
+        "synchronous_commit": "on",
+        "wal_sync_method": "fdatasync"
+      },
+      "counters": {
+        "inserts": 11674,
+        "emptyPolls": 176
+      },
+      "rate": 30000,
+      "seconds": 12,
+      "sent": 356484,
+      "skipped": 3516,
+      "uniqueConfirmed": 356484,
+      "duplicates": 0,
+      "batches": 35793,
+      "sentPerSec": 29707,
+      "confirmedPerSec": 22865.583333333332,
+      "drainMs": 5090.11200699996,
+      "intervals": [
+        {
+          "sent": 29990,
+          "confirmed": 29916,
+          "backlog": 74
+        },
+        {
+          "sent": 29999,
+          "confirmed": 30000,
+          "backlog": 73
+        },
+        {
+          "sent": 28899,
+          "confirmed": 27521,
+          "backlog": 1451
+        },
+        {
+          "sent": 29996,
+          "confirmed": 30440,
+          "backlog": 1007
+        },
+        {
+          "sent": 29787,
+          "confirmed": 24410,
+          "backlog": 6384
+        },
+        {
+          "sent": 30003,
+          "confirmed": 24030,
+          "backlog": 12357
+        },
+        {
+          "sent": 29995,
+          "confirmed": 21990,
+          "backlog": 20362
+        },
+        {
+          "sent": 30001,
+          "confirmed": 19440,
+          "backlog": 30923
+        },
+        {
+          "sent": 30002,
+          "confirmed": 19370,
+          "backlog": 41555
+        },
+        {
+          "sent": 27818,
+          "confirmed": 11660,
+          "backlog": 57713
+        },
+        {
+          "sent": 30002,
+          "confirmed": 18310,
+          "backlog": 69405
+        },
+        {
+          "sent": 29992,
+          "confirmed": 17300,
+          "backlog": 82097
+        }
+      ],
+      "backlogSlope": 7707.8216783216785,
+      "deliveryMs": {
+        "p50": 542.207,
+        "p95": 4542.463,
+        "p99": 4972.543
+      },
+      "publishMs": {
+        "p50": 0.443,
+        "p95": 0.848,
+        "p99": 4.643
+      },
+      "passed": false
+    },
+    {
+      "repeat": 1,
+      "broker": {
+        "idlePollMs": 1,
+        "fsync": "on",
+        "full_page_writes": "on",
+        "server_version": "17.12 (Debian 17.12-1.pgdg13+1)",
+        "synchronous_commit": "on",
+        "wal_sync_method": "fdatasync"
+      },
+      "counters": {
+        "inserts": 11783,
+        "emptyPolls": 1739
+      },
+      "rate": 25000,
+      "seconds": 12,
+      "sent": 299124,
+      "skipped": 876,
+      "uniqueConfirmed": 299124,
+      "duplicates": 0,
+      "batches": 31432,
+      "sentPerSec": 24927,
+      "confirmedPerSec": 24471.5,
+      "drainMs": 191.15279800002463,
+      "intervals": [
+        {
+          "sent": 24892,
+          "confirmed": 24245,
+          "backlog": 647
+        },
+        {
+          "sent": 24991,
+          "confirmed": 25624,
+          "backlog": 14
+        },
+        {
+          "sent": 25000,
+          "confirmed": 24991,
+          "backlog": 23
+        },
+        {
+          "sent": 25001,
+          "confirmed": 24994,
+          "backlog": 30
+        },
+        {
+          "sent": 24229,
+          "confirmed": 24221,
+          "backlog": 38
+        },
+        {
+          "sent": 25012,
+          "confirmed": 25004,
+          "backlog": 46
+        },
+        {
+          "sent": 24999,
+          "confirmed": 24971,
+          "backlog": 74
+        },
+        {
+          "sent": 25001,
+          "confirmed": 25038,
+          "backlog": 37
+        },
+        {
+          "sent": 25012,
+          "confirmed": 24985,
+          "backlog": 64
+        },
+        {
+          "sent": 24988,
+          "confirmed": 25016,
+          "backlog": 36
+        },
+        {
+          "sent": 24998,
+          "confirmed": 24999,
+          "backlog": 35
+        },
+        {
+          "sent": 25001,
+          "confirmed": 19570,
+          "backlog": 5466
+        }
+      ],
+      "backlogSlope": 187.006993006993,
+      "deliveryMs": {
+        "p50": 1.432,
+        "p95": 78.591,
+        "p99": 228.607
+      },
+      "publishMs": {
+        "p50": 0.402,
+        "p95": 0.651,
+        "p99": 3.015
+      },
+      "passed": false
+    },
+    {
+      "repeat": 2,
+      "broker": {
+        "idlePollMs": 1,
+        "fsync": "on",
+        "full_page_writes": "on",
+        "server_version": "17.12 (Debian 17.12-1.pgdg13+1)",
+        "synchronous_commit": "on",
+        "wal_sync_method": "fdatasync"
+      },
+      "counters": {
+        "inserts": 11759,
+        "emptyPolls": 2148
+      },
+      "rate": 25000,
+      "seconds": 12,
+      "sent": 298108,
+      "skipped": 1892,
+      "uniqueConfirmed": 298108,
+      "duplicates": 0,
+      "batches": 31642,
+      "sentPerSec": 24842.333333333332,
+      "confirmedPerSec": 24837.833333333332,
+      "drainMs": 1.6639210000284947,
+      "intervals": [
+        {
+          "sent": 24979,
+          "confirmed": 24952,
+          "backlog": 27
+        },
+        {
+          "sent": 24999,
+          "confirmed": 25005,
+          "backlog": 21
+        },
+        {
+          "sent": 25016,
+          "confirmed": 24968,
+          "backlog": 69
+        },
+        {
+          "sent": 24983,
+          "confirmed": 25026,
+          "backlog": 26
+        },
+        {
+          "sent": 25001,
+          "confirmed": 25000,
+          "backlog": 27
+        },
+        {
+          "sent": 24704,
+          "confirmed": 24677,
+          "backlog": 54
+        },
+        {
+          "sent": 24987,
+          "confirmed": 24992,
+          "backlog": 49
+        },
+        {
+          "sent": 23432,
+          "confirmed": 23459,
+          "backlog": 22
+        },
+        {
+          "sent": 24994,
+          "confirmed": 25012,
+          "backlog": 4
+        },
+        {
+          "sent": 25000,
+          "confirmed": 24977,
+          "backlog": 27
+        },
+        {
+          "sent": 25005,
+          "confirmed": 25003,
+          "backlog": 29
+        },
+        {
+          "sent": 25008,
+          "confirmed": 24983,
+          "backlog": 54
+        }
+      ],
+      "backlogSlope": -0.19230769230769232,
+      "deliveryMs": {
+        "p50": 1.27,
+        "p95": 3.409,
+        "p99": 37.823
+      },
+      "publishMs": {
+        "p50": 0.404,
+        "p95": 0.628,
+        "p99": 3.495
+      },
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "broker": {
+        "idlePollMs": 1,
+        "fsync": "on",
+        "full_page_writes": "on",
+        "server_version": "17.12 (Debian 17.12-1.pgdg13+1)",
+        "synchronous_commit": "on",
+        "wal_sync_method": "fdatasync"
+      },
+      "counters": {
+        "inserts": 11770,
+        "emptyPolls": 2135
+      },
+      "rate": 25000,
+      "seconds": 12,
+      "sent": 297623,
+      "skipped": 2377,
+      "uniqueConfirmed": 297623,
+      "duplicates": 0,
+      "batches": 31460,
+      "sentPerSec": 24801.916666666668,
+      "confirmedPerSec": 24799.75,
+      "drainMs": 0.7185060000047088,
+      "intervals": [
+        {
+          "sent": 24986,
+          "confirmed": 24946,
+          "backlog": 40
+        },
+        {
+          "sent": 25002,
+          "confirmed": 25016,
+          "backlog": 26
+        },
+        {
+          "sent": 24999,
+          "confirmed": 25001,
+          "backlog": 24
+        },
+        {
+          "sent": 25003,
+          "confirmed": 24970,
+          "backlog": 57
+        },
+        {
+          "sent": 24973,
+          "confirmed": 25004,
+          "backlog": 26
+        },
+        {
+          "sent": 25025,
+          "confirmed": 24990,
+          "backlog": 61
+        },
+        {
+          "sent": 24757,
+          "confirmed": 24788,
+          "backlog": 30
+        },
+        {
+          "sent": 25003,
+          "confirmed": 25001,
+          "backlog": 32
+        },
+        {
+          "sent": 24972,
+          "confirmed": 24978,
+          "backlog": 26
+        },
+        {
+          "sent": 25002,
+          "confirmed": 25002,
+          "backlog": 26
+        },
+        {
+          "sent": 22913,
+          "confirmed": 22876,
+          "backlog": 63
+        },
+        {
+          "sent": 24988,
+          "confirmed": 25025,
+          "backlog": 26
+        }
+      ],
+      "backlogSlope": 0.08741258741258741,
+      "deliveryMs": {
+        "p50": 1.282,
+        "p95": 2.805,
+        "p99": 34.591
+      },
+      "publishMs": {
+        "p50": 0.395,
+        "p95": 0.604,
+        "p99": 1.972
+      },
+      "passed": true
+    }
+  ]
+}

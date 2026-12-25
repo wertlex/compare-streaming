@@ -1,0 +1,142 @@
+{
+  "target": "redis",
+  "mode": "smoke",
+  "started": "2026-12-15T13:20:23.644Z",
+  "node": "v24.24.0",
+  "settings": {
+    "rates": [
+      50,
+      1000
+    ],
+    "seconds": 2,
+    "warmupSeconds": 1,
+    "repeats": 1,
+    "batchSize": 10,
+    "maxPendingPublishes": 256,
+    "payloadBytes": 1024
+  },
+  "stableRate": 1000,
+  "failedRate": null,
+  "levels": [
+    {
+      "rate": 50,
+      "passed": true,
+      "confirmedPerSec": 50,
+      "samples": 100,
+      "deliveryMs": {
+        "p50": 1.101,
+        "p95": 1.753,
+        "p99": 2.249
+      },
+      "publishMs": {
+        "p50": 1.356,
+        "p95": 2.105,
+        "p99": 2.717
+      }
+    },
+    {
+      "rate": 1000,
+      "passed": true,
+      "confirmedPerSec": 999.5,
+      "samples": 2000,
+      "deliveryMs": {
+        "p50": 0.318,
+        "p95": 0.821,
+        "p99": 1.688
+      },
+      "publishMs": {
+        "p50": 0.326,
+        "p95": 0.665,
+        "p99": 1.496
+      }
+    }
+  ],
+  "runs": [
+    {
+      "repeat": 1,
+      "broker": {
+        "appendfsync": [
+          "appendfsync",
+          "everysec"
+        ]
+      },
+      "rate": 50,
+      "seconds": 2,
+      "sent": 100,
+      "skipped": 0,
+      "uniqueConfirmed": 100,
+      "duplicates": 0,
+      "batches": 100,
+      "sentPerSec": 50,
+      "confirmedPerSec": 50,
+      "drainMs": 0,
+      "intervals": [
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        }
+      ],
+      "backlogSlope": 0,
+      "deliveryMs": {
+        "p50": 1.101,
+        "p95": 1.753,
+        "p99": 2.249
+      },
+      "publishMs": {
+        "p50": 1.356,
+        "p95": 2.105,
+        "p99": 2.717
+      },
+      "passed": true
+    },
+    {
+      "repeat": 1,
+      "broker": {
+        "appendfsync": [
+          "appendfsync",
+          "everysec"
+        ]
+      },
+      "rate": 1000,
+      "seconds": 2,
+      "sent": 2000,
+      "skipped": 0,
+      "uniqueConfirmed": 2000,
+      "duplicates": 0,
+      "batches": 1970,
+      "sentPerSec": 1000,
+      "confirmedPerSec": 999.5,
+      "drainMs": 0.028500999999778287,
+      "intervals": [
+        {
+          "sent": 999,
+          "confirmed": 999,
+          "backlog": 0
+        },
+        {
+          "sent": 1001,
+          "confirmed": 1000,
+          "backlog": 1
+        }
+      ],
+      "backlogSlope": 1,
+      "deliveryMs": {
+        "p50": 0.318,
+        "p95": 0.821,
+        "p99": 1.688
+      },
+      "publishMs": {
+        "p50": 0.326,
+        "p95": 0.665,
+        "p99": 1.496
+      },
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "target": "postgres",
+  "mode": "bench",
+  "started": "2026-12-25T11:18:34.608Z",
+  "compose": "5.8.1",
+  "engine": {
+    "cpus": 12,
+    "memoryBytes": 8319172608,
+    "architecture": "aarch64",
+    "version": "29.10.2"
+  },
+  "storage": "Filesystem     1K-blocks     Used Available Use% Mounted on\n/dev/vda1      954976684 33743200 872649652   4% /var/lib/postgresql/data",
+  "images": "[{\"ID\":\"sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9\",\"ContainerName\":\"chat-stream-postgres-1798197512451-82420-postgres-1\",\"Repository\":\"postgres\",\"Tag\":\"\",\"Platform\":\"linux/arm64/v8\",\"Size\":690135856,\"Created\":\"2026-11-24T04:34:23.404997351Z\",\"LastTagTime\":\"2026-12-04T14:55:09.574811627Z\"}]"
+}

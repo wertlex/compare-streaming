@@ -1,0 +1,14 @@
+{
+  "target": "r3",
+  "mode": "bench",
+  "started": "2026-12-25T11:40:23.193Z",
+  "compose": "5.8.1",
+  "engine": {
+    "cpus": 12,
+    "memoryBytes": 8319172608,
+    "architecture": "aarch64",
+    "version": "29.10.2"
+  },
+  "storage": "Filesystem           1K-blocks      Used Available Use% Mounted on\n/dev/vda1            954976684  33704008 872688844   4% /data",
+  "images": "[{\"ID\":\"sha256:4063edae0717ba5f7501bfde75f97fd9b57f5b93597b92c70b6a6fbbf6a74e06\",\"ContainerName\":\"chat-stream-r3-1798198821714-83300-r3c-1\",\"Repository\":\"nats\",\"Tag\":\"\",\"Platform\":\"linux/arm64/v8\",\"Size\":39886245,\"Created\":\"2026-09-17T21:16:07.116884599Z\",\"LastTagTime\":\"2026-12-10T11:22:52.255359041Z\"},{\"ID\":\"sha256:4063edae0717ba5f7501bfde75f97fd9b57f5b93597b92c70b6a6fbbf6a74e06\",\"ContainerName\":\"chat-stream-r3-1798198821714-83300-r3b-1\",\"Repository\":\"nats\",\"Tag\":\"\",\"Platform\":\"linux/arm64/v8\",\"Size\":39886245,\"Created\":\"2026-09-17T21:16:07.116884599Z\",\"LastTagTime\":\"2026-12-10T11:22:52.255359041Z\"},{\"ID\":\"sha256:4063edae0717ba5f7501bfde75f97fd9b57f5b93597b92c70b6a6fbbf6a74e06\",\"ContainerName\":\"chat-stream-r3-1798198821714-83300-r3a-1\",\"Repository\":\"nats\",\"Tag\":\"\",\"Platform\":\"linux/arm64/v8\",\"Size\":39886245,\"Created\":\"2026-09-17T21:16:07.116884599Z\",\"LastTagTime\":\"2026-12-10T11:22:52.255359041Z\"}]"
+}

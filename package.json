@@ -1,0 +1,24 @@
+{
+  "name": "chat-stream-bench",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "bench:postgres": "node run.mjs postgres",
+    "bench:redis": "node run.mjs redis",
+    "bench:r1": "node run.mjs r1",
+    "bench:r3": "node run.mjs r3",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@nats-io/jetstream": "3.5.0",
+    "@nats-io/transport-node": "3.5.0",
+    "ioredis": "6.2.0",
+    "pg": "8.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@types/pg": "8.23.1",
+    "typescript": "7.0.2"
+  }
+}

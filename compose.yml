@@ -1,0 +1,56 @@
+x-nats: &nats
+  image: nats:2.14.7-alpine@sha256:4063edae0717ba5f7501bfde75f97fd9b57f5b93597b92c70b6a6fbbf6a74e06
+  configs:
+    - source: jetstream
+      target: /etc/bench.conf
+
+services:
+  postgres:
+    image: postgres:17.12@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9
+    environment:
+      POSTGRES_PASSWORD: local-bench
+    command: ["postgres", "-c", "fsync=on", "-c", "synchronous_commit=on", "-c", "full_page_writes=on"]
+    volumes: [postgres-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres"]
+      start_period: 30s
+      start_interval: 500ms
+      interval: 30s
+  redis:
+    image: redis:8.12.1@sha256:0bcd6f821eb9c2f05eb90b2442f3dde12785a76d006f57b1c524a2ced486ff96
+    command: ["redis-server", "--appendonly", "yes", "--appendfsync", "everysec", "--save", ""]
+    volumes: [redis-data:/data]
+  r1:
+    <<: *nats
+    command: ["-c", "/etc/bench.conf", "-n", "r1"]
+    volumes: [r1-data:/data]
+  r3a:
+    <<: *nats
+    command: ["-c", "/etc/bench.conf", "-n", "r3a", "--cluster_name", "bench", "--cluster", "nats://0.0.0.0:6222",
+              "--routes", "nats://r3b:6222,nats://r3c:6222"]
+    volumes: [r3a-data:/data]
+  r3b:
+    <<: *nats
+    command: ["-c", "/etc/bench.conf", "-n", "r3b", "--cluster_name", "bench", "--cluster", "nats://0.0.0.0:6222",
+              "--routes", "nats://r3a:6222,nats://r3c:6222"]
+    volumes: [r3b-data:/data]
+  r3c:
+    <<: *nats
+    command: ["-c", "/etc/bench.conf", "-n", "r3c", "--cluster_name", "bench", "--cluster", "nats://0.0.0.0:6222",
+              "--routes", "nats://r3a:6222,nats://r3b:6222"]
+    volumes: [r3c-data:/data]
+  client:
+    build: .
+    image: chat-stream-bench-client:local
+    volumes: ["${RESULT_DIR:-./results}:/results"]
+
+configs:
+  jetstream:
+    file: nats.conf
+volumes:
+  postgres-data:
+  redis-data:
+  r1-data:
+  r3a-data:
+  r3b-data:
+  r3c-data:

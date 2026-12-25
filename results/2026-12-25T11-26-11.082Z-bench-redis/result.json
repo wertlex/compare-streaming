@@ -1,0 +1,2981 @@
+{
+  "target": "redis",
+  "mode": "bench",
+  "started": "2026-12-25T11:26:13.452Z",
+  "node": "v24.24.0",
+  "complete": true,
+  "settings": {
+    "rates": [
+      50,
+      1000,
+      2500,
+      5000,
+      10000,
+      20000,
+      40000,
+      80000
+    ],
+    "seconds": 12,
+    "warmupSeconds": 2,
+    "repeats": 3,
+    "batchSize": 10,
+    "maxPendingPublishes": 256,
+    "payloadBytes": 1024
+  },
+  "stableRate": 50000,
+  "failedRate": 60000,
+  "levels": [
+    {
+      "rate": 50,
+      "passed": true,
+      "confirmedPerSec": 50,
+      "samples": 1800,
+      "deliveryMs": {
+        "p50": 1.155,
+        "p95": 2.017,
+        "p99": 3.179
+      },
+      "publishMs": {
+        "p50": 1.411,
+        "p95": 2.435,
+        "p99": 3.699
+      }
+    },
+    {
+      "rate": 1000,
+      "passed": true,
+      "confirmedPerSec": 999.8888888888888,
+      "samples": 35999,
+      "deliveryMs": {
+        "p50": 0.427,
+        "p95": 1.072,
+        "p99": 1.898
+      },
+      "publishMs": {
+        "p50": 0.346,
+        "p95": 0.8,
+        "p99": 1.498
+      }
+    },
+    {
+      "rate": 2500,
+      "passed": true,
+      "confirmedPerSec": 2499.6666666666665,
+      "samples": 89995,
+      "deliveryMs": {
+        "p50": 0.522,
+        "p95": 1.105,
+        "p99": 2.187
+      },
+      "publishMs": {
+        "p50": 0.328,
+        "p95": 0.776,
+        "p99": 1.57
+      }
+    },
+    {
+      "rate": 5000,
+      "passed": true,
+      "confirmedPerSec": 4999.472222222223,
+      "samples": 179981,
+      "deliveryMs": {
+        "p50": 0.554,
+        "p95": 1.264,
+        "p99": 2.601
+      },
+      "publishMs": {
+        "p50": 0.342,
+        "p95": 0.849,
+        "p99": 1.822
+      }
+    },
+    {
+      "rate": 10000,
+      "passed": true,
+      "confirmedPerSec": 9998.86111111111,
+      "samples": 359989,
+      "deliveryMs": {
+        "p50": 0.55,
+        "p95": 1.125,
+        "p99": 3.657
+      },
+      "publishMs": {
+        "p50": 0.322,
+        "p95": 0.549,
+        "p99": 1.826
+      }
+    },
+    {
+      "rate": 20000,
+      "passed": true,
+      "confirmedPerSec": 19997.527777777777,
+      "samples": 719960,
+      "deliveryMs": {
+        "p50": 0.601,
+        "p95": 1.187,
+        "p99": 4.435
+      },
+      "publishMs": {
+        "p50": 0.3,
+        "p95": 0.456,
+        "p99": 2.059
+      }
+    },
+    {
+      "rate": 40000,
+      "passed": true,
+      "confirmedPerSec": 39899.47222222222,
+      "samples": 1436608,
+      "deliveryMs": {
+        "p50": 0.861,
+        "p95": 2.827,
+        "p99": 5.039
+      },
+      "publishMs": {
+        "p50": 0.305,
+        "p95": 0.593,
+        "p99": 2.763
+      }
+    },
+    {
+      "rate": 80000,
+      "passed": false,
+      "confirmedPerSec": 47518.22222222222,
+      "samples": 2836534,
+      "deliveryMs": {
+        "p50": 3885.055,
+        "p95": 5652.479,
+        "p99": 5939.199
+      },
+      "publishMs": {
+        "p50": 0.465,
+        "p95": 1.169,
+        "p99": 3.301
+      }
+    },
+    {
+      "rate": 60000,
+      "passed": false,
+      "confirmedPerSec": 53949.61111111112,
+      "samples": 2145704,
+      "deliveryMs": {
+        "p50": 638.975,
+        "p95": 1160.191,
+        "p99": 1231.871
+      },
+      "publishMs": {
+        "p50": 0.381,
+        "p95": 0.675,
+        "p99": 2.903
+      }
+    },
+    {
+      "rate": 50000,
+      "passed": true,
+      "confirmedPerSec": 49749.97222222222,
+      "samples": 1791451,
+      "deliveryMs": {
+        "p50": 1.091,
+        "p95": 4.631,
+        "p99": 6.555
+      },
+      "publishMs": {
+        "p50": 0.314,
+        "p95": 0.756,
+        "p99": 2.785
+      }
+    }
+  ],
+  "runs": [
+    {
+      "repeat": 1,
+      "broker": {
+        "appendfsync": [
+          "appendfsync",
+          "everysec"
+        ]
+      },
+      "rate": 50,
+      "seconds": 12,
+      "sent": 600,
+      "skipped": 0,
+      "uniqueConfirmed": 600,
+      "duplicates": 0,
+      "batches": 600,
+      "sentPerSec": 50,
+      "confirmedPerSec": 50,
+      "drainMs": 0,
+      "intervals": [
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        }
+      ],
+      "backlogSlope": 0,
+      "deliveryMs": {
+        "p50": 1.14,
+        "p95": 2.079,
+        "p99": 3.417
+      },
+      "publishMs": {
+        "p50": 1.394,
+        "p95": 2.507,
+        "p99": 3.895
+      },
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "broker": {
+        "appendfsync": [
+          "appendfsync",
+          "everysec"
+        ]
+      },
+      "rate": 50,
+      "seconds": 12,
+      "sent": 600,
+      "skipped": 0,
+      "uniqueConfirmed": 600,
+      "duplicates": 0,
+      "batches": 600,
+      "sentPerSec": 50,
+      "confirmedPerSec": 50,
+      "drainMs": 0,
+      "intervals": [
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        }
+      ],
+      "backlogSlope": 0,
+      "deliveryMs": {
+        "p50": 1.166,
+        "p95": 2.075,
+        "p99": 3.267
+      },
+      "publishMs": {
+        "p50": 1.428,
+        "p95": 2.551,
+        "p99": 3.879
+      },
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "broker": {
+        "appendfsync": [
+          "appendfsync",
+          "everysec"
+        ]
+      },
+      "rate": 50,
+      "seconds": 12,
+      "sent": 600,
+      "skipped": 0,
+      "uniqueConfirmed": 600,
+      "duplicates": 0,
+      "batches": 600,
+      "sentPerSec": 50,
+      "confirmedPerSec": 50,
+      "drainMs": 0,
+      "intervals": [
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        },
+        {
+          "sent": 50,
+          "confirmed": 50,
+          "backlog": 0
+        }
+      ],
+      "backlogSlope": 0,
+      "deliveryMs": {
+        "p50": 1.151,
+        "p95": 1.851,
+        "p99": 2.481
+      },
+      "publishMs": {
+        "p50": 1.405,
+        "p95": 2.199,
+        "p99": 2.853
+      },
+      "passed": true
+    },
+    {
+      "repeat": 1,
+      "broker": {
+        "appendfsync": [
+          "appendfsync",
+          "everysec"
+        ]
+      },
+      "rate": 1000,
+      "seconds": 12,
+      "sent": 11999,
+      "skipped": 1,
+      "uniqueConfirmed": 11999,
+      "duplicates": 0,
+      "batches": 11699,
+      "sentPerSec": 999.9166666666666,
+      "confirmedPerSec": 999.9166666666666,
+      "drainMs": 0,
+      "intervals": [
+        {
+          "sent": 1000,
+          "confirmed": 998,
+          "backlog": 2
+        },
+        {
+          "sent": 999,
+          "confirmed": 1001,
+          "backlog": 0
+        },
+        {
+          "sent": 1001,
+          "confirmed": 999,
+          "backlog": 2
+        },
+        {
+          "sent": 999,
+          "confirmed": 1001,
+          "backlog": 0
+        },
+        {
+          "sent": 1000,
+          "confirmed": 1000,
+          "backlog": 0
+        },
+        {
+          "sent": 1000,
+          "confirmed": 1000,
+          "backlog": 0
+        },
+        {
+          "sent": 1001,
+          "confirmed": 999,
+          "backlog": 2
+        },
+        {
+          "sent": 1000,
+          "confirmed": 1002,
+          "backlog": 0
+        },
+        {
+          "sent": 1000,
+          "confirmed": 1000,
+          "backlog": 0
+        },
+        {
+          "sent": 999,
+          "confirmed": 999,
+          "backlog": 0
+        },
+        {
+          "sent": 1001,
+          "confirmed": 1001,
+          "backlog": 0
+        },
+        {
+          "sent": 999,
+          "confirmed": 999,
+          "backlog": 0
+        }
+      ],
+      "backlogSlope": -0.11888111888111888,
+      "deliveryMs": {
+        "p50": 0.436,
+        "p95": 1.099,
+        "p99": 2.002
+      },
+      "publishMs": {
+        "p50": 0.354,
+        "p95": 0.865,
+        "p99": 1.649
+      },
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "broker": {
+        "appendfsync": [
+          "appendfsync",
+          "everysec"
+        ]
+      },
+      "rate": 1000,
+      "seconds": 12,
+      "sent": 12000,
+      "skipped": 0,
+      "uniqueConfirmed": 12000,
+      "duplicates": 0,
+      "batches": 11563,
+      "sentPerSec": 1000,
+      "confirmedPerSec": 999.9166666666666,
+      "drainMs": 0.12696400001004804,
+      "intervals": [
+        {
+          "sent": 1000,
+          "confirmed": 997,
+          "backlog": 3
+        },
+        {
+          "sent": 1000,
+          "confirmed": 1000,
+          "backlog": 3
+        },
+        {
+          "sent": 1000,
+          "confirmed": 1001,
+          "backlog": 2
+        },
+        {
+          "sent": 1000,
+          "confirmed": 1001,
+          "backlog": 1
+        },
+        {
+          "sent": 1000,
+          "confirmed": 999,
+          "backlog": 2
+        },
+        {
+          "sent": 1000,
+          "confirmed": 1000,
+          "backlog": 2
+        },
+        {
+          "sent": 999,
+          "confirmed": 1001,
+          "backlog": 0
+        },
+        {
+          "sent": 1001,
+          "confirmed": 1000,
+          "backlog": 1
+        },
+        {
+          "sent": 999,
+          "confirmed": 1000,
+          "backlog": 0
+        },
+        {
+          "sent": 1001,
+          "confirmed": 1000,
+          "backlog": 1
+        },
+        {
+          "sent": 1000,
+          "confirmed": 1000,
+          "backlog": 1
+        },
+        {
+          "sent": 1000,
+          "confirmed": 1000,
+          "backlog": 1
+        }
+      ],
+      "backlogSlope": -0.1993006993006993,
+      "deliveryMs": {
+        "p50": 0.429,
+        "p95": 1.117,
+        "p99": 2.037
+      },
+      "publishMs": {
+        "p50": 0.343,
+        "p95": 0.806,
+        "p99": 1.451
+      },
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "broker": {
+        "appendfsync": [
+          "appendfsync",
+          "everysec"
+        ]
+      },
+      "rate": 1000,
+      "seconds": 12,
+      "sent": 12000,
+      "skipped": 0,
+      "uniqueConfirmed": 12000,
+      "duplicates": 0,
+      "batches": 11791,
+      "sentPerSec": 1000,
+      "confirmedPerSec": 999.8333333333334,
+      "drainMs": 0.4027550000027986,
+      "intervals": [
+        {
+          "sent": 999,
+          "confirmed": 999,
+          "backlog": 0
+        },
+        {
+          "sent": 1001,
+          "confirmed": 1001,
+          "backlog": 0
+        },
+        {
+          "sent": 999,
+          "confirmed": 999,
+          "backlog": 0
+        },
+        {
+          "sent": 1000,
+          "confirmed": 1000,
+          "backlog": 0
+        },
+        {
+          "sent": 1001,
+          "confirmed": 999,
+          "backlog": 2
+        },
+        {
+          "sent": 1000,
+          "confirmed": 1001,
+          "backlog": 1
+        },
+        {
+          "sent": 1000,
+          "confirmed": 1001,
+          "backlog": 0
+        },
+        {
+          "sent": 1000,
+          "confirmed": 998,
+          "backlog": 2
+        },
+        {
+          "sent": 1000,
+          "confirmed": 1002,
+          "backlog": 0
+        },
+        {
+          "sent": 1000,
+          "confirmed": 999,
+          "backlog": 1
+        },
+        {
+          "sent": 999,
+          "confirmed": 1000,
+          "backlog": 0
+        },
+        {
+          "sent": 1001,
+          "confirmed": 999,
+          "backlog": 2
+        }
+      ],
+      "backlogSlope": 0.0979020979020979,
+      "deliveryMs": {
+        "p50": 0.414,
+        "p95": 1.016,
+        "p99": 1.662
+      },
+      "publishMs": {
+        "p50": 0.34,
+        "p95": 0.742,
+        "p99": 1.296
+      },
+      "passed": true
+    },
+    {
+      "repeat": 1,
+      "broker": {
+        "appendfsync": [
+          "appendfsync",
+          "everysec"
+        ]
+      },
+      "rate": 2500,
+      "seconds": 12,
+      "sent": 29998,
+      "skipped": 2,
+      "uniqueConfirmed": 29998,
+      "duplicates": 0,
+      "batches": 14029,
+      "sentPerSec": 2499.8333333333335,
+      "confirmedPerSec": 2499.8333333333335,
+      "drainMs": 0,
+      "intervals": [
+        {
+          "sent": 2500,
+          "confirmed": 2495,
+          "backlog": 5
+        },
+        {
+          "sent": 2500,
+          "confirmed": 2500,
+          "backlog": 5
+        },
+        {
+          "sent": 2498,
+          "confirmed": 2498,
+          "backlog": 5
+        },
+        {
+          "sent": 2500,
+          "confirmed": 2505,
+          "backlog": 0
+        },
+        {
+          "sent": 2501,
+          "confirmed": 2497,
+          "backlog": 4
+        },
+        {
+          "sent": 2498,
+          "confirmed": 2502,
+          "backlog": 0
+        },
+        {
+          "sent": 2501,
+          "confirmed": 2501,
+          "backlog": 0
+        },
+        {
+          "sent": 2502,
+          "confirmed": 2500,
+          "backlog": 2
+        },
+        {
+          "sent": 2500,
+          "confirmed": 2497,
+          "backlog": 5
+        },
+        {
+          "sent": 2500,
+          "confirmed": 2503,
+          "backlog": 2
+        },
+        {
+          "sent": 2500,
+          "confirmed": 2497,
+          "backlog": 5
+        },
+        {
+          "sent": 2498,
+          "confirmed": 2503,
+          "backlog": 0
+        }
+      ],
+      "backlogSlope": -0.1993006993006993,
+      "deliveryMs": {
+        "p50": 0.528,
+        "p95": 1.106,
+        "p99": 2.143
+      },
+      "publishMs": {
+        "p50": 0.332,
+        "p95": 0.779,
+        "p99": 1.418
+      },
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "broker": {
+        "appendfsync": [
+          "appendfsync",
+          "everysec"
+        ]
+      },
+      "rate": 2500,
+      "seconds": 12,
+      "sent": 29998,
+      "skipped": 2,
+      "uniqueConfirmed": 29998,
+      "duplicates": 0,
+      "batches": 14191,
+      "sentPerSec": 2499.8333333333335,
+      "confirmedPerSec": 2499.5833333333335,
+      "drainMs": 1.7977970000065397,
+      "intervals": [
+        {
+          "sent": 2495,
+          "confirmed": 2495,
+          "backlog": 0
+        },
+        {
+          "sent": 2505,
+          "confirmed": 2499,
+          "backlog": 6
+        },
+        {
+          "sent": 2497,
+          "confirmed": 2501,
+          "backlog": 2
+        },
+        {
+          "sent": 2503,
+          "confirmed": 2500,
+          "backlog": 5
+        },
+        {
+          "sent": 2498,
+          "confirmed": 2503,
+          "backlog": 0
+        },
+        {
+          "sent": 2500,
+          "confirmed": 2500,
+          "backlog": 0
+        },
+        {
+          "sent": 2497,
+          "confirmed": 2497,
+          "backlog": 0
+        },
+        {
+          "sent": 2503,
+          "confirmed": 2499,
+          "backlog": 4
+        },
+        {
+          "sent": 2500,
+          "confirmed": 2504,
+          "backlog": 0
+        },
+        {
+          "sent": 2498,
+          "confirmed": 2498,
+          "backlog": 0
+        },
+        {
+          "sent": 2502,
+          "confirmed": 2502,
+          "backlog": 0
+        },
+        {
+          "sent": 2500,
+          "confirmed": 2497,
+          "backlog": 3
+        }
+      ],
+      "backlogSlope": -0.16783216783216784,
+      "deliveryMs": {
+        "p50": 0.522,
+        "p95": 1.102,
+        "p99": 2.109
+      },
+      "publishMs": {
+        "p50": 0.328,
+        "p95": 0.772,
+        "p99": 1.529
+      },
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "broker": {
+        "appendfsync": [
+          "appendfsync",
+          "everysec"
+        ]
+      },
+      "rate": 2500,
+      "seconds": 12,
+      "sent": 29999,
+      "skipped": 1,
+      "uniqueConfirmed": 29999,
+      "duplicates": 0,
+      "batches": 14137,
+      "sentPerSec": 2499.9166666666665,
+      "confirmedPerSec": 2499.5833333333335,
+      "drainMs": 0.21554699999978766,
+      "intervals": [
+        {
+          "sent": 2496,
+          "confirmed": 2496,
+          "backlog": 0
+        },
+        {
+          "sent": 2503,
+          "confirmed": 2503,
+          "backlog": 0
+        },
+        {
+          "sent": 2499,
+          "confirmed": 2499,
+          "backlog": 0
+        },
+        {
+          "sent": 2498,
+          "confirmed": 2498,
+          "backlog": 0
+        },
+        {
+          "sent": 2501,
+          "confirmed": 2500,
+          "backlog": 1
+        },
+        {
+          "sent": 2502,
+          "confirmed": 2503,
+          "backlog": 0
+        },
+        {
+          "sent": 2497,
+          "confirmed": 2497,
+          "backlog": 0
+        },
+        {
+          "sent": 2500,
+          "confirmed": 2500,
+          "backlog": 0
+        },
+        {
+          "sent": 2500,
+          "confirmed": 2500,
+          "backlog": 0
+        },
+        {
+          "sent": 2501,
+          "confirmed": 2501,
+          "backlog": 0
+        },
+        {
+          "sent": 2501,
+          "confirmed": 2501,
+          "backlog": 0
+        },
+        {
+          "sent": 2501,
+          "confirmed": 2497,
+          "backlog": 4
+        }
+      ],
+      "backlogSlope": 0.14335664335664336,
+      "deliveryMs": {
+        "p50": 0.516,
+        "p95": 1.111,
+        "p99": 2.421
+      },
+      "publishMs": {
+        "p50": 0.326,
+        "p95": 0.777,
+        "p99": 1.775
+      },
+      "passed": true
+    },
+    {
+      "repeat": 1,
+      "broker": {
+        "appendfsync": [
+          "appendfsync",
+          "everysec"
+        ]
+      },
+      "rate": 5000,
+      "seconds": 12,
+      "sent": 59992,
+      "skipped": 8,
+      "uniqueConfirmed": 59992,
+      "duplicates": 0,
+      "batches": 14364,
+      "sentPerSec": 4999.333333333333,
+      "confirmedPerSec": 4999.333333333333,
+      "drainMs": 0,
+      "intervals": [
+        {
+          "sent": 4992,
+          "confirmed": 4992,
+          "backlog": 0
+        },
+        {
+          "sent": 5005,
+          "confirmed": 5005,
+          "backlog": 0
+        },
+        {
+          "sent": 4995,
+          "confirmed": 4995,
+          "backlog": 0
+        },
+        {
+          "sent": 5005,
+          "confirmed": 4996,
+          "backlog": 9
+        },
+        {
+          "sent": 5000,
+          "confirmed": 5009,
+          "backlog": 0
+        },
+        {
+          "sent": 5001,
+          "confirmed": 4991,
+          "backlog": 10
+        },
+        {
+          "sent": 4999,
+          "confirmed": 5009,
+          "backlog": 0
+        },
+        {
+          "sent": 5000,
+          "confirmed": 5000,
+          "backlog": 0
+        },
+        {
+          "sent": 4995,
+          "confirmed": 4995,
+          "backlog": 0
+        },
+        {
+          "sent": 5005,
+          "confirmed": 5005,
+          "backlog": 0
+        },
+        {
+          "sent": 4999,
+          "confirmed": 4999,
+          "backlog": 0
+        },
+        {
+          "sent": 4996,
+          "confirmed": 4996,
+          "backlog": 0
+        }
+      ],
+      "backlogSlope": -0.19230769230769232,
+      "deliveryMs": {
+        "p50": 0.559,
+        "p95": 1.27,
+        "p99": 2.603
+      },
+      "publishMs": {
+        "p50": 0.345,
+        "p95": 0.86,
+        "p99": 1.809
+      },
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "broker": {
+        "appendfsync": [
+          "appendfsync",
+          "everysec"
+        ]
+      },
+      "rate": 5000,
+      "seconds": 12,
+      "sent": 59996,
+      "skipped": 4,
+      "uniqueConfirmed": 59996,
+      "duplicates": 0,
+      "batches": 14385,
+      "sentPerSec": 4999.666666666667,
+      "confirmedPerSec": 4999.666666666667,
+      "drainMs": 0,
+      "intervals": [
+        {
+          "sent": 4996,
+          "confirmed": 4996,
+          "backlog": 0
+        },
+        {
+          "sent": 4995,
+          "confirmed": 4995,
+          "backlog": 0
+        },
+        {
+          "sent": 5005,
+          "confirmed": 5005,
+          "backlog": 0
+        },
+        {
+          "sent": 5001,
+          "confirmed": 4996,
+          "backlog": 5
+        },
+        {
+          "sent": 4999,
+          "confirmed": 5004,
+          "backlog": 0
+        },
+        {
+          "sent": 4999,
+          "confirmed": 4999,
+          "backlog": 0
+        },
+        {
+          "sent": 4996,
+          "confirmed": 4996,
+          "backlog": 0
+        },
+        {
+          "sent": 5000,
+          "confirmed": 5000,
+          "backlog": 0
+        },
+        {
+          "sent": 5005,
+          "confirmed": 5005,
+          "backlog": 0
+        },
+        {
+          "sent": 5000,
+          "confirmed": 4996,
+          "backlog": 4
+        },
+        {
+          "sent": 5003,
+          "confirmed": 4999,
+          "backlog": 8
+        },
+        {
+          "sent": 4997,
+          "confirmed": 5005,
+          "backlog": 0
+        }
+      ],
+      "backlogSlope": 0.26223776223776224,
+      "deliveryMs": {
+        "p50": 0.557,
+        "p95": 1.274,
+        "p99": 2.763
+      },
+      "publishMs": {
+        "p50": 0.346,
+        "p95": 0.844,
+        "p99": 1.927
+      },
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "broker": {
+        "appendfsync": [
+          "appendfsync",
+          "everysec"
+        ]
+      },
+      "rate": 5000,
+      "seconds": 12,
+      "sent": 59993,
+      "skipped": 7,
+      "uniqueConfirmed": 59993,
+      "duplicates": 0,
+      "batches": 14407,
+      "sentPerSec": 4999.416666666667,
+      "confirmedPerSec": 4999.416666666667,
+      "drainMs": 0,
+      "intervals": [
+        {
+          "sent": 4998,
+          "confirmed": 4994,
+          "backlog": 4
+        },
+        {
+          "sent": 4996,
+          "confirmed": 5000,
+          "backlog": 0
+        },
+        {
+          "sent": 4999,
+          "confirmed": 4999,
+          "backlog": 0
+        },
+        {
+          "sent": 5006,
+          "confirmed": 5006,
+          "backlog": 0
+        },
+        {
+          "sent": 5000,
+          "confirmed": 4988,
+          "backlog": 12
+        },
+        {
+          "sent": 4994,
+          "confirmed": 5006,
+          "backlog": 0
+        },
+        {
+          "sent": 5001,
+          "confirmed": 5001,
+          "backlog": 0
+        },
+        {
+          "sent": 5005,
+          "confirmed": 5003,
+          "backlog": 2
+        },
+        {
+          "sent": 4995,
+          "confirmed": 4997,
+          "backlog": 0
+        },
+        {
+          "sent": 5005,
+          "confirmed": 4999,
+          "backlog": 6
+        },
+        {
+          "sent": 4999,
+          "confirmed": 5002,
+          "backlog": 3
+        },
+        {
+          "sent": 4995,
+          "confirmed": 4998,
+          "backlog": 0
+        }
+      ],
+      "backlogSlope": -0.017482517482517484,
+      "deliveryMs": {
+        "p50": 0.545,
+        "p95": 1.251,
+        "p99": 2.489
+      },
+      "publishMs": {
+        "p50": 0.333,
+        "p95": 0.845,
+        "p99": 1.816
+      },
+      "passed": true
+    },
+    {
+      "repeat": 1,
+      "broker": {
+        "appendfsync": [
+          "appendfsync",
+          "everysec"
+        ]
+      },
+      "rate": 10000,
+      "seconds": 12,
+      "sent": 119993,
+      "skipped": 7,
+      "uniqueConfirmed": 119993,
+      "duplicates": 0,
+      "batches": 19154,
+      "sentPerSec": 9999.416666666666,
+      "confirmedPerSec": 9999.416666666666,
+      "drainMs": 0,
+      "intervals": [
+        {
+          "sent": 9983,
+          "confirmed": 9983,
+          "backlog": 0
+        },
+        {
+          "sent": 10000,
+          "confirmed": 10000,
+          "backlog": 0
+        },
+        {
+          "sent": 10009,
+          "confirmed": 10009,
+          "backlog": 0
+        },
+        {
+          "sent": 9991,
+          "confirmed": 9991,
+          "backlog": 0
+        },
+        {
+          "sent": 10010,
+          "confirmed": 10010,
+          "backlog": 0
+        },
+        {
+          "sent": 9990,
+          "confirmed": 9990,
+          "backlog": 0
+        },
+        {
+          "sent": 10011,
+          "confirmed": 10001,
+          "backlog": 10
+        },
+        {
+          "sent": 9989,
+          "confirmed": 9999,
+          "backlog": 0
+        },
+        {
+          "sent": 10009,
+          "confirmed": 10002,
+          "backlog": 7
+        },
+        {
+          "sent": 9992,
+          "confirmed": 9999,
+          "backlog": 0
+        },
+        {
+          "sent": 10011,
+          "confirmed": 9991,
+          "backlog": 20
+        },
+        {
+          "sent": 9998,
+          "confirmed": 10018,
+          "backlog": 0
+        }
+      ],
+      "backlogSlope": 0.7867132867132867,
+      "deliveryMs": {
+        "p50": 0.539,
+        "p95": 1.136,
+        "p99": 3.715
+      },
+      "publishMs": {
+        "p50": 0.315,
+        "p95": 0.547,
+        "p99": 1.806
+      },
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "broker": {
+        "appendfsync": [
+          "appendfsync",
+          "everysec"
+        ]
+      },
+      "rate": 10000,
+      "seconds": 12,
+      "sent": 119996,
+      "skipped": 4,
+      "uniqueConfirmed": 119996,
+      "duplicates": 0,
+      "batches": 19180,
+      "sentPerSec": 9999.666666666666,
+      "confirmedPerSec": 9998,
+      "drainMs": 0.685964000003878,
+      "intervals": [
+        {
+          "sent": 9997,
+          "confirmed": 9988,
+          "backlog": 9
+        },
+        {
+          "sent": 9989,
+          "confirmed": 9998,
+          "backlog": 0
+        },
+        {
+          "sent": 10011,
+          "confirmed": 10003,
+          "backlog": 8
+        },
+        {
+          "sent": 10000,
+          "confirmed": 10000,
+          "backlog": 8
+        },
+        {
+          "sent": 9988,
+          "confirmed": 9996,
+          "backlog": 0
+        },
+        {
+          "sent": 10011,
+          "confirmed": 9993,
+          "backlog": 18
+        },
+        {
+          "sent": 10001,
+          "confirmed": 10000,
+          "backlog": 19
+        },
+        {
+          "sent": 10000,
+          "confirmed": 10010,
+          "backlog": 9
+        },
+        {
+          "sent": 10000,
+          "confirmed": 10003,
+          "backlog": 6
+        },
+        {
+          "sent": 10002,
+          "confirmed": 9984,
+          "backlog": 24
+        },
+        {
+          "sent": 9997,
+          "confirmed": 10002,
+          "backlog": 19
+        },
+        {
+          "sent": 10000,
+          "confirmed": 9999,
+          "backlog": 20
+        }
+      ],
+      "backlogSlope": 1.4755244755244756,
+      "deliveryMs": {
+        "p50": 0.556,
+        "p95": 1.084,
+        "p99": 3.599
+      },
+      "publishMs": {
+        "p50": 0.326,
+        "p95": 0.533,
+        "p99": 1.783
+      },
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "broker": {
+        "appendfsync": [
+          "appendfsync",
+          "everysec"
+        ]
+      },
+      "rate": 10000,
+      "seconds": 12,
+      "sent": 120000,
+      "skipped": 0,
+      "uniqueConfirmed": 120000,
+      "duplicates": 0,
+      "batches": 18956,
+      "sentPerSec": 10000,
+      "confirmedPerSec": 9999.166666666666,
+      "drainMs": 0.5629220000118949,
+      "intervals": [
+        {
+          "sent": 9990,
+          "confirmed": 9990,
+          "backlog": 0
+        },
+        {
+          "sent": 10008,
+          "confirmed": 9989,
+          "backlog": 19
+        },
+        {
+          "sent": 9996,
+          "confirmed": 10002,
+          "backlog": 13
+        },
+        {
+          "sent": 9996,
+          "confirmed": 10009,
+          "backlog": 0
+        },
+        {
+          "sent": 10008,
+          "confirmed": 9990,
+          "backlog": 18
+        },
+        {
+          "sent": 10001,
+          "confirmed": 10000,
+          "backlog": 19
+        },
+        {
+          "sent": 9991,
+          "confirmed": 10010,
+          "backlog": 0
+        },
+        {
+          "sent": 10007,
+          "confirmed": 9959,
+          "backlog": 48
+        },
+        {
+          "sent": 9983,
+          "confirmed": 10031,
+          "backlog": 0
+        },
+        {
+          "sent": 10002,
+          "confirmed": 10002,
+          "backlog": 0
+        },
+        {
+          "sent": 10006,
+          "confirmed": 10006,
+          "backlog": 0
+        },
+        {
+          "sent": 10012,
+          "confirmed": 10002,
+          "backlog": 10
+        }
+      ],
+      "backlogSlope": -0.28321678321678323,
+      "deliveryMs": {
+        "p50": 0.553,
+        "p95": 1.17,
+        "p99": 3.703
+      },
+      "publishMs": {
+        "p50": 0.324,
+        "p95": 0.569,
+        "p99": 1.87
+      },
+      "passed": true
+    },
+    {
+      "repeat": 1,
+      "broker": {
+        "appendfsync": [
+          "appendfsync",
+          "everysec"
+        ]
+      },
+      "rate": 20000,
+      "seconds": 12,
+      "sent": 239992,
+      "skipped": 8,
+      "uniqueConfirmed": 239992,
+      "duplicates": 0,
+      "batches": 30375,
+      "sentPerSec": 19999.333333333332,
+      "confirmedPerSec": 19996.083333333332,
+      "drainMs": 0.7862559999921359,
+      "intervals": [
+        {
+          "sent": 19994,
+          "confirmed": 19972,
+          "backlog": 22
+        },
+        {
+          "sent": 19998,
+          "confirmed": 19933,
+          "backlog": 87
+        },
+        {
+          "sent": 19999,
+          "confirmed": 20049,
+          "backlog": 37
+        },
+        {
+          "sent": 19984,
+          "confirmed": 20021,
+          "backlog": 0
+        },
+        {
+          "sent": 20021,
+          "confirmed": 19978,
+          "backlog": 43
+        },
+        {
+          "sent": 19977,
+          "confirmed": 20020,
+          "backlog": 0
+        },
+        {
+          "sent": 20020,
+          "confirmed": 20003,
+          "backlog": 17
+        },
+        {
+          "sent": 20000,
+          "confirmed": 19999,
+          "backlog": 18
+        },
+        {
+          "sent": 19980,
+          "confirmed": 19998,
+          "backlog": 0
+        },
+        {
+          "sent": 19970,
+          "confirmed": 19930,
+          "backlog": 40
+        },
+        {
+          "sent": 20050,
+          "confirmed": 20069,
+          "backlog": 21
+        },
+        {
+          "sent": 19999,
+          "confirmed": 19981,
+          "backlog": 39
+        }
+      ],
+      "backlogSlope": -1.5524475524475525,
+      "deliveryMs": {
+        "p50": 0.604,
+        "p95": 1.194,
+        "p99": 4.507
+      },
+      "publishMs": {
+        "p50": 0.303,
+        "p95": 0.465,
+        "p99": 2.127
+      },
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "broker": {
+        "appendfsync": [
+          "appendfsync",
+          "everysec"
+        ]
+      },
+      "rate": 20000,
+      "seconds": 12,
+      "sent": 239990,
+      "skipped": 10,
+      "uniqueConfirmed": 239990,
+      "duplicates": 0,
+      "batches": 30401,
+      "sentPerSec": 19999.166666666668,
+      "confirmedPerSec": 19998.333333333332,
+      "drainMs": 0.116548000019975,
+      "intervals": [
+        {
+          "sent": 19991,
+          "confirmed": 19972,
+          "backlog": 19
+        },
+        {
+          "sent": 20000,
+          "confirmed": 19998,
+          "backlog": 21
+        },
+        {
+          "sent": 19978,
+          "confirmed": 19999,
+          "backlog": 0
+        },
+        {
+          "sent": 20004,
+          "confirmed": 19960,
+          "backlog": 44
+        },
+        {
+          "sent": 20018,
+          "confirmed": 20043,
+          "backlog": 19
+        },
+        {
+          "sent": 19979,
+          "confirmed": 19998,
+          "backlog": 0
+        },
+        {
+          "sent": 20021,
+          "confirmed": 20001,
+          "backlog": 20
+        },
+        {
+          "sent": 20003,
+          "confirmed": 19999,
+          "backlog": 24
+        },
+        {
+          "sent": 19995,
+          "confirmed": 20008,
+          "backlog": 11
+        },
+        {
+          "sent": 20001,
+          "confirmed": 20012,
+          "backlog": 0
+        },
+        {
+          "sent": 19979,
+          "confirmed": 19979,
+          "backlog": 0
+        },
+        {
+          "sent": 20021,
+          "confirmed": 20011,
+          "backlog": 10
+        }
+      ],
+      "backlogSlope": -1.4615384615384615,
+      "deliveryMs": {
+        "p50": 0.599,
+        "p95": 1.181,
+        "p99": 4.455
+      },
+      "publishMs": {
+        "p50": 0.298,
+        "p95": 0.45,
+        "p99": 2.185
+      },
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "broker": {
+        "appendfsync": [
+          "appendfsync",
+          "everysec"
+        ]
+      },
+      "rate": 20000,
+      "seconds": 12,
+      "sent": 239978,
+      "skipped": 22,
+      "uniqueConfirmed": 239978,
+      "duplicates": 0,
+      "batches": 30364,
+      "sentPerSec": 19998.166666666668,
+      "confirmedPerSec": 19998.166666666668,
+      "drainMs": 0,
+      "intervals": [
+        {
+          "sent": 19998,
+          "confirmed": 19978,
+          "backlog": 20
+        },
+        {
+          "sent": 19978,
+          "confirmed": 19980,
+          "backlog": 18
+        },
+        {
+          "sent": 20012,
+          "confirmed": 20011,
+          "backlog": 19
+        },
+        {
+          "sent": 20007,
+          "confirmed": 19990,
+          "backlog": 36
+        },
+        {
+          "sent": 19981,
+          "confirmed": 20017,
+          "backlog": 0
+        },
+        {
+          "sent": 20023,
+          "confirmed": 20001,
+          "backlog": 22
+        },
+        {
+          "sent": 19980,
+          "confirmed": 20002,
+          "backlog": 0
+        },
+        {
+          "sent": 20001,
+          "confirmed": 20001,
+          "backlog": 0
+        },
+        {
+          "sent": 20000,
+          "confirmed": 20000,
+          "backlog": 0
+        },
+        {
+          "sent": 20001,
+          "confirmed": 20001,
+          "backlog": 0
+        },
+        {
+          "sent": 19978,
+          "confirmed": 19978,
+          "backlog": 0
+        },
+        {
+          "sent": 20019,
+          "confirmed": 20019,
+          "backlog": 0
+        }
+      ],
+      "backlogSlope": -2.506993006993007,
+      "deliveryMs": {
+        "p50": 0.601,
+        "p95": 1.186,
+        "p99": 4.347
+      },
+      "publishMs": {
+        "p50": 0.3,
+        "p95": 0.452,
+        "p99": 1.751
+      },
+      "passed": true
+    },
+    {
+      "repeat": 1,
+      "broker": {
+        "appendfsync": [
+          "appendfsync",
+          "everysec"
+        ]
+      },
+      "rate": 40000,
+      "seconds": 12,
+      "sent": 478479,
+      "skipped": 1521,
+      "uniqueConfirmed": 478479,
+      "duplicates": 0,
+      "batches": 51985,
+      "sentPerSec": 39873.25,
+      "confirmedPerSec": 39868.25,
+      "drainMs": 0.7757979999878444,
+      "intervals": [
+        {
+          "sent": 39971,
+          "confirmed": 39960,
+          "backlog": 11
+        },
+        {
+          "sent": 39998,
+          "confirmed": 39980,
+          "backlog": 29
+        },
+        {
+          "sent": 40001,
+          "confirmed": 39991,
+          "backlog": 39
+        },
+        {
+          "sent": 39465,
+          "confirmed": 39416,
+          "backlog": 88
+        },
+        {
+          "sent": 39963,
+          "confirmed": 40043,
+          "backlog": 8
+        },
+        {
+          "sent": 40000,
+          "confirmed": 39940,
+          "backlog": 68
+        },
+        {
+          "sent": 39859,
+          "confirmed": 39927,
+          "backlog": 0
+        },
+        {
+          "sent": 39976,
+          "confirmed": 39976,
+          "backlog": 0
+        },
+        {
+          "sent": 39468,
+          "confirmed": 39458,
+          "backlog": 10
+        },
+        {
+          "sent": 39950,
+          "confirmed": 39943,
+          "backlog": 17
+        },
+        {
+          "sent": 39999,
+          "confirmed": 40008,
+          "backlog": 8
+        },
+        {
+          "sent": 39829,
+          "confirmed": 39777,
+          "backlog": 60
+        }
+      ],
+      "backlogSlope": -1,
+      "deliveryMs": {
+        "p50": 0.866,
+        "p95": 2.911,
+        "p99": 5.047
+      },
+      "publishMs": {
+        "p50": 0.305,
+        "p95": 0.6,
+        "p99": 2.819
+      },
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "broker": {
+        "appendfsync": [
+          "appendfsync",
+          "everysec"
+        ]
+      },
+      "rate": 40000,
+      "seconds": 12,
+      "sent": 478996,
+      "skipped": 1004,
+      "uniqueConfirmed": 478996,
+      "duplicates": 0,
+      "batches": 52094,
+      "sentPerSec": 39916.333333333336,
+      "confirmedPerSec": 39905.666666666664,
+      "drainMs": 6.442004000011366,
+      "intervals": [
+        {
+          "sent": 39983,
+          "confirmed": 39913,
+          "backlog": 70
+        },
+        {
+          "sent": 39959,
+          "confirmed": 40029,
+          "backlog": 0
+        },
+        {
+          "sent": 39607,
+          "confirmed": 39568,
+          "backlog": 39
+        },
+        {
+          "sent": 39896,
+          "confirmed": 39895,
+          "backlog": 40
+        },
+        {
+          "sent": 39875,
+          "confirmed": 39876,
+          "backlog": 39
+        },
+        {
+          "sent": 40008,
+          "confirmed": 39958,
+          "backlog": 89
+        },
+        {
+          "sent": 39916,
+          "confirmed": 39966,
+          "backlog": 39
+        },
+        {
+          "sent": 40000,
+          "confirmed": 39979,
+          "backlog": 60
+        },
+        {
+          "sent": 39972,
+          "confirmed": 39961,
+          "backlog": 71
+        },
+        {
+          "sent": 39960,
+          "confirmed": 39835,
+          "backlog": 196
+        },
+        {
+          "sent": 39858,
+          "confirmed": 40054,
+          "backlog": 0
+        },
+        {
+          "sent": 39962,
+          "confirmed": 39834,
+          "backlog": 128
+        }
+      ],
+      "backlogSlope": 6.660839160839161,
+      "deliveryMs": {
+        "p50": 0.85,
+        "p95": 2.671,
+        "p99": 5.011
+      },
+      "publishMs": {
+        "p50": 0.304,
+        "p95": 0.576,
+        "p99": 2.549
+      },
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "broker": {
+        "appendfsync": [
+          "appendfsync",
+          "everysec"
+        ]
+      },
+      "rate": 40000,
+      "seconds": 12,
+      "sent": 479133,
+      "skipped": 867,
+      "uniqueConfirmed": 479133,
+      "duplicates": 0,
+      "batches": 52016,
+      "sentPerSec": 39927.75,
+      "confirmedPerSec": 39924.5,
+      "drainMs": 0.46921400004066527,
+      "intervals": [
+        {
+          "sent": 39947,
+          "confirmed": 39947,
+          "backlog": 0
+        },
+        {
+          "sent": 40014,
+          "confirmed": 39968,
+          "backlog": 46
+        },
+        {
+          "sent": 39492,
+          "confirmed": 39468,
+          "backlog": 70
+        },
+        {
+          "sent": 40000,
+          "confirmed": 39990,
+          "backlog": 80
+        },
+        {
+          "sent": 39899,
+          "confirmed": 39979,
+          "backlog": 0
+        },
+        {
+          "sent": 40043,
+          "confirmed": 39962,
+          "backlog": 81
+        },
+        {
+          "sent": 39997,
+          "confirmed": 39870,
+          "backlog": 208
+        },
+        {
+          "sent": 39969,
+          "confirmed": 40124,
+          "backlog": 53
+        },
+        {
+          "sent": 39923,
+          "confirmed": 39939,
+          "backlog": 37
+        },
+        {
+          "sent": 40006,
+          "confirmed": 39957,
+          "backlog": 86
+        },
+        {
+          "sent": 39845,
+          "confirmed": 39850,
+          "backlog": 81
+        },
+        {
+          "sent": 39998,
+          "confirmed": 40040,
+          "backlog": 39
+        }
+      ],
+      "backlogSlope": 3.2412587412587412,
+      "deliveryMs": {
+        "p50": 0.867,
+        "p95": 2.901,
+        "p99": 5.067
+      },
+      "publishMs": {
+        "p50": 0.306,
+        "p95": 0.604,
+        "p99": 2.819
+      },
+      "passed": true
+    },
+    {
+      "repeat": 1,
+      "broker": {
+        "appendfsync": [
+          "appendfsync",
+          "everysec"
+        ]
+      },
+      "rate": 80000,
+      "seconds": 12,
+      "sent": 943207,
+      "skipped": 16793,
+      "uniqueConfirmed": 943207,
+      "duplicates": 0,
+      "batches": 94323,
+      "sentPerSec": 78600.58333333333,
+      "confirmedPerSec": 46565.166666666664,
+      "drainMs": 6030.476841000025,
+      "intervals": [
+        {
+          "sent": 78923,
+          "confirmed": 48252,
+          "backlog": 30671
+        },
+        {
+          "sent": 79226,
+          "confirmed": 48580,
+          "backlog": 61317
+        },
+        {
+          "sent": 79024,
+          "confirmed": 47750,
+          "backlog": 92591
+        },
+        {
+          "sent": 76667,
+          "confirmed": 46550,
+          "backlog": 122708
+        },
+        {
+          "sent": 79200,
+          "confirmed": 48120,
+          "backlog": 153788
+        },
+        {
+          "sent": 78739,
+          "confirmed": 46730,
+          "backlog": 185797
+        },
+        {
+          "sent": 78052,
+          "confirmed": 45120,
+          "backlog": 218729
+        },
+        {
+          "sent": 79770,
+          "confirmed": 48700,
+          "backlog": 249799
+        },
+        {
+          "sent": 78123,
+          "confirmed": 45370,
+          "backlog": 282552
+        },
+        {
+          "sent": 78841,
+          "confirmed": 46400,
+          "backlog": 314993
+        },
+        {
+          "sent": 78602,
+          "confirmed": 42480,
+          "backlog": 351115
+        },
+        {
+          "sent": 78040,
+          "confirmed": 44730,
+          "backlog": 384425
+        }
+      ],
+      "backlogSlope": 32085.576923076922,
+      "deliveryMs": {
+        "p50": 4003.839,
+        "p95": 5881.855,
+        "p99": 5996.543
+      },
+      "publishMs": {
+        "p50": 0.476,
+        "p95": 1.249,
+        "p99": 3.335
+      },
+      "passed": false
+    },
+    {
+      "repeat": 2,
+      "broker": {
+        "appendfsync": [
+          "appendfsync",
+          "everysec"
+        ]
+      },
+      "rate": 80000,
+      "seconds": 12,
+      "sent": 945281,
+      "skipped": 14719,
+      "uniqueConfirmed": 945281,
+      "duplicates": 0,
+      "batches": 94530,
+      "sentPerSec": 78773.41666666667,
+      "confirmedPerSec": 47946.833333333336,
+      "drainMs": 5613.620883000025,
+      "intervals": [
+        {
+          "sent": 78175,
+          "confirmed": 47282,
+          "backlog": 30893
+        },
+        {
+          "sent": 79015,
+          "confirmed": 47390,
+          "backlog": 62518
+        },
+        {
+          "sent": 78786,
+          "confirmed": 48410,
+          "backlog": 92894
+        },
+        {
+          "sent": 76548,
+          "confirmed": 46140,
+          "backlog": 123302
+        },
+        {
+          "sent": 79226,
+          "confirmed": 48200,
+          "backlog": 154328
+        },
+        {
+          "sent": 79268,
+          "confirmed": 48380,
+          "backlog": 185216
+        },
+        {
+          "sent": 78474,
+          "confirmed": 48240,
+          "backlog": 215450
+        },
+        {
+          "sent": 79681,
+          "confirmed": 49150,
+          "backlog": 245981
+        },
+        {
+          "sent": 78650,
+          "confirmed": 47430,
+          "backlog": 277201
+        },
+        {
+          "sent": 79659,
+          "confirmed": 48770,
+          "backlog": 308090
+        },
+        {
+          "sent": 78623,
+          "confirmed": 47900,
+          "backlog": 338813
+        },
+        {
+          "sent": 79176,
+          "confirmed": 48070,
+          "backlog": 369919
+        }
+      ],
+      "backlogSlope": 30758.744755244756,
+      "deliveryMs": {
+        "p50": 3842.047,
+        "p95": 5500.927,
+        "p99": 5599.231
+      },
+      "publishMs": {
+        "p50": 0.461,
+        "p95": 1.137,
+        "p99": 3.329
+      },
+      "passed": false
+    },
+    {
+      "repeat": 3,
+      "broker": {
+        "appendfsync": [
+          "appendfsync",
+          "everysec"
+        ]
+      },
+      "rate": 80000,
+      "seconds": 12,
+      "sent": 948046,
+      "skipped": 11954,
+      "uniqueConfirmed": 948046,
+      "duplicates": 0,
+      "batches": 94807,
+      "sentPerSec": 79003.83333333333,
+      "confirmedPerSec": 48042.666666666664,
+      "drainMs": 5675.558799999999,
+      "intervals": [
+        {
+          "sent": 78868,
+          "confirmed": 48712,
+          "backlog": 30156
+        },
+        {
+          "sent": 79069,
+          "confirmed": 49400,
+          "backlog": 59825
+        },
+        {
+          "sent": 79201,
+          "confirmed": 49040,
+          "backlog": 89986
+        },
+        {
+          "sent": 79204,
+          "confirmed": 48690,
+          "backlog": 120500
+        },
+        {
+          "sent": 79339,
+          "confirmed": 48060,
+          "backlog": 151779
+        },
+        {
+          "sent": 77285,
+          "confirmed": 46710,
+          "backlog": 182354
+        },
+        {
+          "sent": 79058,
+          "confirmed": 47430,
+          "backlog": 213982
+        },
+        {
+          "sent": 79210,
+          "confirmed": 48650,
+          "backlog": 244542
+        },
+        {
+          "sent": 79075,
+          "confirmed": 47320,
+          "backlog": 276297
+        },
+        {
+          "sent": 79142,
+          "confirmed": 47180,
+          "backlog": 308259
+        },
+        {
+          "sent": 79879,
+          "confirmed": 48470,
+          "backlog": 339668
+        },
+        {
+          "sent": 78716,
+          "confirmed": 46850,
+          "backlog": 371534
+        }
+      ],
+      "backlogSlope": 31085.867132867133,
+      "deliveryMs": {
+        "p50": 3833.855,
+        "p95": 5550.079,
+        "p99": 5652.479
+      },
+      "publishMs": {
+        "p50": 0.458,
+        "p95": 1.107,
+        "p99": 3.241
+      },
+      "passed": false
+    },
+    {
+      "repeat": 1,
+      "broker": {
+        "appendfsync": [
+          "appendfsync",
+          "everysec"
+        ]
+      },
+      "rate": 60000,
+      "seconds": 12,
+      "sent": 715599,
+      "skipped": 4401,
+      "uniqueConfirmed": 715599,
+      "duplicates": 0,
+      "batches": 71562,
+      "sentPerSec": 59633.25,
+      "confirmedPerSec": 53366,
+      "drainMs": 1141.2742549999966,
+      "intervals": [
+        {
+          "sent": 59746,
+          "confirmed": 51682,
+          "backlog": 8064
+        },
+        {
+          "sent": 59676,
+          "confirmed": 53230,
+          "backlog": 14510
+        },
+        {
+          "sent": 59794,
+          "confirmed": 53650,
+          "backlog": 20654
+        },
+        {
+          "sent": 58559,
+          "confirmed": 52450,
+          "backlog": 26763
+        },
+        {
+          "sent": 59622,
+          "confirmed": 53090,
+          "backlog": 33295
+        },
+        {
+          "sent": 59730,
+          "confirmed": 53220,
+          "backlog": 39805
+        },
+        {
+          "sent": 59773,
+          "confirmed": 53870,
+          "backlog": 45708
+        },
+        {
+          "sent": 59543,
+          "confirmed": 53400,
+          "backlog": 51851
+        },
+        {
+          "sent": 59999,
+          "confirmed": 53800,
+          "backlog": 58050
+        },
+        {
+          "sent": 59513,
+          "confirmed": 53860,
+          "backlog": 63703
+        },
+        {
+          "sent": 59997,
+          "confirmed": 54670,
+          "backlog": 69030
+        },
+        {
+          "sent": 59647,
+          "confirmed": 53470,
+          "backlog": 75207
+        }
+      ],
+      "backlogSlope": 6113.993006993007,
+      "deliveryMs": {
+        "p50": 744.447,
+        "p95": 1221.631,
+        "p99": 1247.231
+      },
+      "publishMs": {
+        "p50": 0.386,
+        "p95": 0.699,
+        "p99": 2.937
+      },
+      "passed": false
+    },
+    {
+      "repeat": 2,
+      "broker": {
+        "appendfsync": [
+          "appendfsync",
+          "everysec"
+        ]
+      },
+      "rate": 60000,
+      "seconds": 12,
+      "sent": 714935,
+      "skipped": 5065,
+      "uniqueConfirmed": 714935,
+      "duplicates": 0,
+      "batches": 71496,
+      "sentPerSec": 59577.916666666664,
+      "confirmedPerSec": 54151.833333333336,
+      "drainMs": 1039.5438810000196,
+      "intervals": [
+        {
+          "sent": 59774,
+          "confirmed": 54552,
+          "backlog": 5222
+        },
+        {
+          "sent": 59636,
+          "confirmed": 54540,
+          "backlog": 10318
+        },
+        {
+          "sent": 59813,
+          "confirmed": 53860,
+          "backlog": 16271
+        },
+        {
+          "sent": 58514,
+          "confirmed": 52520,
+          "backlog": 22265
+        },
+        {
+          "sent": 59622,
+          "confirmed": 53940,
+          "backlog": 27947
+        },
+        {
+          "sent": 59771,
+          "confirmed": 54450,
+          "backlog": 33268
+        },
+        {
+          "sent": 59833,
+          "confirmed": 54980,
+          "backlog": 38121
+        },
+        {
+          "sent": 59552,
+          "confirmed": 53760,
+          "backlog": 43913
+        },
+        {
+          "sent": 59710,
+          "confirmed": 54760,
+          "backlog": 48863
+        },
+        {
+          "sent": 59833,
+          "confirmed": 55000,
+          "backlog": 53696
+        },
+        {
+          "sent": 59940,
+          "confirmed": 54700,
+          "backlog": 58936
+        },
+        {
+          "sent": 58937,
+          "confirmed": 52760,
+          "backlog": 65113
+        }
+      ],
+      "backlogSlope": 5398.877622377622,
+      "deliveryMs": {
+        "p50": 610.303,
+        "p95": 1073.151,
+        "p99": 1101.823
+      },
+      "publishMs": {
+        "p50": 0.379,
+        "p95": 0.654,
+        "p99": 2.857
+      },
+      "passed": false
+    },
+    {
+      "repeat": 3,
+      "broker": {
+        "appendfsync": [
+          "appendfsync",
+          "everysec"
+        ]
+      },
+      "rate": 60000,
+      "seconds": 12,
+      "sent": 715170,
+      "skipped": 4830,
+      "uniqueConfirmed": 715170,
+      "duplicates": 0,
+      "batches": 71519,
+      "sentPerSec": 59597.5,
+      "confirmedPerSec": 54331,
+      "drainMs": 1002.29917199997,
+      "intervals": [
+        {
+          "sent": 59682,
+          "confirmed": 54372,
+          "backlog": 5310
+        },
+        {
+          "sent": 59610,
+          "confirmed": 54610,
+          "backlog": 10310
+        },
+        {
+          "sent": 59714,
+          "confirmed": 55160,
+          "backlog": 14864
+        },
+        {
+          "sent": 58519,
+          "confirmed": 53050,
+          "backlog": 20333
+        },
+        {
+          "sent": 59637,
+          "confirmed": 53850,
+          "backlog": 26120
+        },
+        {
+          "sent": 59820,
+          "confirmed": 53630,
+          "backlog": 32310
+        },
+        {
+          "sent": 59931,
+          "confirmed": 54980,
+          "backlog": 37261
+        },
+        {
+          "sent": 59454,
+          "confirmed": 53970,
+          "backlog": 42745
+        },
+        {
+          "sent": 59647,
+          "confirmed": 54400,
+          "backlog": 47992
+        },
+        {
+          "sent": 59764,
+          "confirmed": 55230,
+          "backlog": 52526
+        },
+        {
+          "sent": 59650,
+          "confirmed": 54260,
+          "backlog": 57916
+        },
+        {
+          "sent": 59742,
+          "confirmed": 54460,
+          "backlog": 63198
+        }
+      ],
+      "backlogSlope": 5321.597902097902,
+      "deliveryMs": {
+        "p50": 591.871,
+        "p95": 1044.479,
+        "p99": 1058.815
+      },
+      "publishMs": {
+        "p50": 0.378,
+        "p95": 0.669,
+        "p99": 2.927
+      },
+      "passed": false
+    },
+    {
+      "repeat": 1,
+      "broker": {
+        "appendfsync": [
+          "appendfsync",
+          "everysec"
+        ]
+      },
+      "rate": 50000,
+      "seconds": 12,
+      "sent": 597288,
+      "skipped": 2712,
+      "uniqueConfirmed": 597288,
+      "duplicates": 0,
+      "batches": 62757,
+      "sentPerSec": 49774,
+      "confirmedPerSec": 49746.416666666664,
+      "drainMs": 5.415381000027992,
+      "intervals": [
+        {
+          "sent": 49747,
+          "confirmed": 49727,
+          "backlog": 20
+        },
+        {
+          "sent": 49997,
+          "confirmed": 49806,
+          "backlog": 211
+        },
+        {
+          "sent": 49832,
+          "confirmed": 50035,
+          "backlog": 8
+        },
+        {
+          "sent": 49034,
+          "confirmed": 48786,
+          "backlog": 256
+        },
+        {
+          "sent": 49922,
+          "confirmed": 50159,
+          "backlog": 19
+        },
+        {
+          "sent": 49828,
+          "confirmed": 49819,
+          "backlog": 28
+        },
+        {
+          "sent": 49805,
+          "confirmed": 49741,
+          "backlog": 92
+        },
+        {
+          "sent": 49971,
+          "confirmed": 49989,
+          "backlog": 74
+        },
+        {
+          "sent": 49659,
+          "confirmed": 49692,
+          "backlog": 41
+        },
+        {
+          "sent": 49808,
+          "confirmed": 49805,
+          "backlog": 44
+        },
+        {
+          "sent": 49892,
+          "confirmed": 49909,
+          "backlog": 27
+        },
+        {
+          "sent": 49793,
+          "confirmed": 49489,
+          "backlog": 331
+        }
+      ],
+      "backlogSlope": 4.094405594405594,
+      "deliveryMs": {
+        "p50": 1.066,
+        "p95": 4.567,
+        "p99": 6.507
+      },
+      "publishMs": {
+        "p50": 0.312,
+        "p95": 0.743,
+        "p99": 2.737
+      },
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "broker": {
+        "appendfsync": [
+          "appendfsync",
+          "everysec"
+        ]
+      },
+      "rate": 50000,
+      "seconds": 12,
+      "sent": 597351,
+      "skipped": 2649,
+      "uniqueConfirmed": 597351,
+      "duplicates": 0,
+      "batches": 62752,
+      "sentPerSec": 49779.25,
+      "confirmedPerSec": 49770.916666666664,
+      "drainMs": 1.5442969999858178,
+      "intervals": [
+        {
+          "sent": 49867,
+          "confirmed": 49676,
+          "backlog": 191
+        },
+        {
+          "sent": 49966,
+          "confirmed": 50117,
+          "backlog": 40
+        },
+        {
+          "sent": 49872,
+          "confirmed": 49912,
+          "backlog": 0
+        },
+        {
+          "sent": 48950,
+          "confirmed": 48900,
+          "backlog": 50
+        },
+        {
+          "sent": 49942,
+          "confirmed": 49961,
+          "backlog": 31
+        },
+        {
+          "sent": 49901,
+          "confirmed": 49843,
+          "backlog": 89
+        },
+        {
+          "sent": 49915,
+          "confirmed": 49882,
+          "backlog": 122
+        },
+        {
+          "sent": 49756,
+          "confirmed": 49829,
+          "backlog": 49
+        },
+        {
+          "sent": 50002,
+          "confirmed": 49998,
+          "backlog": 53
+        },
+        {
+          "sent": 49704,
+          "confirmed": 49668,
+          "backlog": 89
+        },
+        {
+          "sent": 50000,
+          "confirmed": 50010,
+          "backlog": 79
+        },
+        {
+          "sent": 49476,
+          "confirmed": 49455,
+          "backlog": 100
+        }
+      ],
+      "backlogSlope": 0.26223776223776224,
+      "deliveryMs": {
+        "p50": 1.07,
+        "p95": 4.735,
+        "p99": 6.655
+      },
+      "publishMs": {
+        "p50": 0.314,
+        "p95": 0.753,
+        "p99": 2.831
+      },
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "broker": {
+        "appendfsync": [
+          "appendfsync",
+          "everysec"
+        ]
+      },
+      "rate": 50000,
+      "seconds": 12,
+      "sent": 596812,
+      "skipped": 3188,
+      "uniqueConfirmed": 596812,
+      "duplicates": 0,
+      "batches": 62631,
+      "sentPerSec": 49734.333333333336,
+      "confirmedPerSec": 49732.583333333336,
+      "drainMs": 0.43575499998405576,
+      "intervals": [
+        {
+          "sent": 49850,
+          "confirmed": 49748,
+          "backlog": 102
+        },
+        {
+          "sent": 49973,
+          "confirmed": 50045,
+          "backlog": 30
+        },
+        {
+          "sent": 49857,
+          "confirmed": 49697,
+          "backlog": 190
+        },
+        {
+          "sent": 48891,
+          "confirmed": 49041,
+          "backlog": 40
+        },
+        {
+          "sent": 49971,
+          "confirmed": 49981,
+          "backlog": 30
+        },
+        {
+          "sent": 49827,
+          "confirmed": 49758,
+          "backlog": 99
+        },
+        {
+          "sent": 49101,
+          "confirmed": 49119,
+          "backlog": 81
+        },
+        {
+          "sent": 49833,
+          "confirmed": 49835,
+          "backlog": 79
+        },
+        {
+          "sent": 49973,
+          "confirmed": 49965,
+          "backlog": 87
+        },
+        {
+          "sent": 49804,
+          "confirmed": 49872,
+          "backlog": 19
+        },
+        {
+          "sent": 49837,
+          "confirmed": 49856,
+          "backlog": 0
+        },
+        {
+          "sent": 49895,
+          "confirmed": 49874,
+          "backlog": 21
+        }
+      ],
+      "backlogSlope": -6.972027972027972,
+      "deliveryMs": {
+        "p50": 1.134,
+        "p95": 4.579,
+        "p99": 6.495
+      },
+      "publishMs": {
+        "p50": 0.314,
+        "p95": 0.771,
+        "p99": 2.777
+      },
+      "passed": true
+    }
+  ]
+}
