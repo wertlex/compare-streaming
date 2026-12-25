@@ -4,7 +4,7 @@
 >
 > This benchmark doubles as an experiment in the very fashionable art of developing software without looking at the code.
 >
-> Okay, who am I kidding? I peek now and then. But I’m trying to do as little by hand as possible, just to see where this whole thing is headed.
+> Okay, who am I kidding? I peek now and then. But I’m trying not to look scared and to do as little by hand as possible, just to see where this whole thing is headed.
 >
 > So use the results, the design decisions, and all that other important stuff at your own risk.
 
